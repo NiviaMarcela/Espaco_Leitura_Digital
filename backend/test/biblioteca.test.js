@@ -42,15 +42,22 @@ async function preparar(resposta, extras = {}) {
 }
 
 const livros = [
-    { id: 1, titulo: 'Ciências', autor: 'Ana', categoria: 'Estudo', faixaEtaria: 'Livre', exemplares: [{ status: 'Disponível' }] },
-    { id: 2, titulo: 'Aventura', autor: 'Bia', categoria: 'Literatura', faixaEtaria: '6 a 9 anos', exemplares: [{ status: 'Emprestado' }] },
-    { id: 3, titulo: 'Sem estoque', autor: 'Caio', categoria: 'Estudo', exemplares: [{ status: 'Baixado' }] }
+    { id: 1, titulo: 'Ciências', autor: 'Ana', categoria: 'Estudo', faixaEtaria: 'Livre', exemplares: [{ codigo: 'EX-0001', status: 'Disponível' }, { codigo: 'EX-0002', status: 'Disponível' }] },
+    { id: 2, titulo: 'Aventura', autor: 'Bia', categoria: 'Literatura', faixaEtaria: '6 a 9 anos', exemplares: [{ codigo: 'EX-0003', status: 'Emprestado' }] },
+    { id: 3, titulo: 'Sem estoque', autor: 'Caio', categoria: 'Estudo', exemplares: [{ codigo: 'EX-0004', status: 'Baixado' }] }
 ];
 
 test('catálogo combina busca sem acentos, filtros, ordenação e limpeza', async () => {
     const { get, executar } = await preparar({ ok: true, json: async () => livros });
-    const titulos = () => get('tabelaBiblioteca').children.map(linha => linha.children[0].children[0].children[1].children[0].textContent);
+    const titulos = () => get('tabelaBiblioteca').children.map(linha =>
+        linha.children[0].children[0].children[1].children[0].children[0].textContent);
     assert.deepEqual(titulos(), ['Sem estoque', 'Aventura', 'Ciências']);
+    const linhaCiencias = get('tabelaBiblioteca').children[2];
+    assert.equal(linhaCiencias.children[3].children[0].textContent, 'Disponível');
+    assert.deepEqual(
+        linhaCiencias.children[3].children[1].children.map(etiqueta => etiqueta.textContent),
+        ['EX-0001', 'EX-0002']
+    );
     get('buscaBiblioteca').value = 'ciencias';
     executar('aplicarFiltros()');
     assert.deepEqual(titulos(), ['Ciências']);

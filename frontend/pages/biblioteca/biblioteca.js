@@ -100,7 +100,13 @@ function aplicarFiltros() {
         const celulaLivro = criar("td");
         const informacoes = criar("div", undefined, "book-info");
         const texto = criar("div");
-        texto.append(criar("strong", livro.titulo), criar("span", livro.autor));
+        const tituloLinha = criar("div", undefined, "book-title-row");
+        tituloLinha.append(criar("strong", livro.titulo));
+        const etiquetas = criar("div", undefined, "exemplar-codigo-lista");
+        const codigos = [...new Set(livro.exemplares.map(exemplar => exemplar.codigo).filter(Boolean))];
+        codigos.forEach(codigo => etiquetas.append(criar("span", codigo, "exemplar-codigo")));
+        tituloLinha.append(etiquetas);
+        texto.append(tituloLinha, criar("span", livro.autor));
         informacoes.append(criarCapa(livro), texto);
         celulaLivro.append(informacoes);
         const celulaCategoria = criar("td");
@@ -108,6 +114,19 @@ function aplicarFiltros() {
         const celulaStatus = criar("td");
         const [status, cor] = statusLivro(livro);
         celulaStatus.append(criar("span", status, `badge-status ${cor}`));
+        const exemplaresDisponiveis = [...new Set(
+            livro.exemplares
+                .filter(exemplar => exemplar.status === "Disponível")
+                .map(exemplar => exemplar.codigo)
+                .filter(Boolean)
+        )];
+        if (exemplaresDisponiveis.length > 0) {
+            const disponibilidade = criar("div", undefined, "exemplar-disponivel-lista");
+            exemplaresDisponiveis.forEach(codigo => {
+                disponibilidade.append(criar("span", codigo, "exemplar-disponivel-codigo"));
+            });
+            celulaStatus.append(disponibilidade);
+        }
         const acao = criar("td");
         const botao = criar("button", "Ver", "btn btn-secondary-custom");
         botao.type = "button";
