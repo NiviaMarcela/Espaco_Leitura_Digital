@@ -18,11 +18,18 @@ async function api(caminho, metodo = 'GET', dados) {
     try {
         resposta = await fetch(`/api${caminho}`, { method: metodo,
             headers: dados ? { 'Content-Type': 'application/json' } : {},
-            body: dados ? JSON.stringify(dados) : undefined, signal: AbortSignal.timeout(15000) });
-    } catch {
+            body: dados ? JSON.stringify(dados) : undefined,
+            cache: 'no-store',
+            signal: AbortSignal.timeout(metodo === 'GET' ? 15000 : 30000) });
+    } catch (erro) {
+        if (erro.name === 'TimeoutError') {
+            throw new Error(metodo === 'GET'
+                ? 'A consulta demorou demais. Tente novamente com o backend iniciado.'
+                : 'A tentativa demorou demais. Aguarde a confirmação ou atualize a lista antes de reenviar, para evitar cadastro duplicado.');
+        }
         throw new Error(metodo === 'GET'
             ? 'Não foi possível conectar. Abra a página em http://127.0.0.1:3001/leitores.html com o backend iniciado.'
-            : 'Não foi possível confirmar o salvamento. Feche o formulário e atualize a página antes de reenviar, para evitar duplicação.');
+            : 'Não foi possível confirmar o salvamento. Verifique o backend e atualize a lista antes de reenviar, para evitar duplicação.');
     }
     if (resposta.status === 204) return null;
     let resultado;
@@ -162,6 +169,7 @@ formAcesso.addEventListener('submit', async evento => {
     } catch (erro) {
         elemento('erroAcessoLeitor').textContent = erro.message;
         elemento('erroAcessoLeitor').focus();
+        elemento('erroAcessoLeitor').scrollIntoView?.({ block: 'center' });
     } finally {
         salvando = false;
         modalAcesso.querySelectorAll('input, button').forEach(controle => { controle.disabled = false; });
@@ -198,6 +206,7 @@ form.addEventListener('submit', async evento => {
     } catch (erro) {
         elemento('erroLeitor').textContent = erro.message;
         elemento('erroLeitor').focus();
+        elemento('erroLeitor').scrollIntoView?.({ block: 'center' });
     } finally {
         salvando = false;
         modal.querySelectorAll('input, select, button').forEach(c => c.disabled = false);
