@@ -46,7 +46,9 @@ async function iniciar(t, perfil, trocarSenha = false) {
     };
     let tokenHash = null;
     const banco = {
+        async connect() { return { query: banco.query, release() {} }; },
         async query(sql, valores = []) {
+            if (['BEGIN', 'COMMIT', 'ROLLBACK'].includes(sql)) return { rows: [], rowCount: 0 };
             if (sql.includes('FROM usuarios u LEFT JOIN leitores l')) {
                 assert.match(sql, /COALESCE\(u\.centro_id,l\.centro_id\) AS centro_id/);
                 return { rows: [usuario], rowCount: 1 };
@@ -142,4 +144,41 @@ test('senha inicial bloqueia empréstimos até ser trocada', async t => {
     });
     assert.equal(troca.status, 200);
     assert.equal((await app.requisitar('/api/meus-emprestimos', { headers: { Cookie: cookie } })).status, 200);
+});
+
+test('falha ao encerrar sessões desfaz a troca própria e a redefinição pela tela de Leitores', async t => {
+    for (const operacao of ['propria', 'leitor']) {
+        await t.test(operacao, async () => {
+            const original = { senha_hash: await hashSenha('SenhaOriginal123'), trocar_senha: operacao === 'propria' };
+            let estado = { ...original };
+            let salvo;
+            let liberada = false;
+            const consultas = [];
+            const conexao = {
+                async query(sql, valores = []) {
+                    consultas.push(sql);
+                    if (sql === 'BEGIN') { salvo = { ...estado }; return { rows: [] }; }
+                    if (sql === 'ROLLBACK') { estado = salvo; return { rows: [] }; }
+                    if (sql.startsWith('SELECT senha_hash')) return { rows: [{ senha_hash: estado.senha_hash }] };
+                    if (sql.includes('FROM leitores WHERE')) return { rows: [{ id: 2, email: 'leitor@teste.invalid', status: 'Ativo' }] };
+                    if (sql.startsWith('UPDATE usuarios') || sql.startsWith('INSERT INTO usuarios')) {
+                        estado = { senha_hash: valores[1], trocar_senha: operacao === 'leitor' };
+                        return { rows: [{ id: 1 }], rowCount: 1 };
+                    }
+                    if (sql.startsWith('DELETE FROM sessoes')) throw new Error('Falha simulada ao encerrar sessões');
+                    throw new Error(`Consulta inesperada: ${sql}`);
+                },
+                release() { liberada = true; }
+            };
+            const repo = criarRepositorioAutenticacao({ connect: async () => conexao });
+            await assert.rejects(operacao === 'propria'
+                ? repo.alterarSenha(1, 'token-simulado', 'SenhaOriginal123', 'SenhaNova123')
+                : repo.definirAcessoLeitor(2, 'SenhaNova123', 1), /Falha simulada/);
+            assert.deepEqual(estado, original);
+            assert.equal(consultas.at(-1), 'ROLLBACK');
+            assert.equal(consultas.includes('COMMIT'), false);
+            assert.equal(liberada, true);
+            assert.ok(consultas.some(sql => sql.includes('FOR UPDATE')));
+        });
+    }
 });

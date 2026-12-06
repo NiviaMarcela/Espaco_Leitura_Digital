@@ -49,7 +49,8 @@ async function carregar() {
             for (const valor of [reserva.leitor, `${reserva.livro} · ${reserva.codigo} · ${reserva.centro}`,
                 formatarData(reserva.dataReserva),
                 formatarData(reserva.dataLimiteRetirada),
-                formatarData(reserva.dataPrevistaDevolucao)]) linha.insertCell().textContent = valor;
+                reserva.status === 'Pendente' ? '30 dias após a retirada'
+                    : formatarData(reserva.dataPrevistaDevolucao)]) linha.insertCell().textContent = valor;
             linha.insertCell().append(seloReserva(reserva.status));
             const acoes = linha.insertCell();
             const grupoAcoes = document.createElement('div');
@@ -68,7 +69,7 @@ async function carregar() {
                     botao.addEventListener('click', async () => {
                         if (ocupado) return;
                         if (!confirm(acao === 'retirar'
-                            ? 'Confirma que o leitor está recebendo esta cópia? A devolução vence 30 dias após a reserva.'
+                            ? 'Confirma que o leitor está recebendo esta cópia? O prazo de 30 dias para devolução começa nesta confirmação da retirada.'
                             : 'Cancelar esta reserva e liberar a cópia?')) return;
                         ocupado = true;
                         tabela.querySelectorAll('button').forEach(b => { b.disabled = true; });
@@ -87,7 +88,7 @@ async function carregar() {
                 }
             }
         }
-        el('avisoReservas').textContent = `${reservas.filter(r => r.status === 'Pendente').length} reserva(s) aguardando retirada. Reservas não retiradas em 7 dias são canceladas e liberam o exemplar; a devolução vence 30 dias após a reserva.`;
+        el('avisoReservas').textContent = `${reservas.filter(r => r.status === 'Pendente').length} reserva(s) aguardando retirada. Reservas não retiradas em 7 dias são canceladas e liberam o exemplar; o prazo de 30 dias para devolução começa na confirmação da retirada.`;
     } catch (erro) {
         el('avisoReservas').textContent = erro.message || 'Não foi possível carregar as reservas.';
     } finally { el('atualizarReservas').disabled = false; }

@@ -114,7 +114,7 @@ test('PostgreSQL: perfis, isolamento dos três Centros e ciclo completo de reser
             assert.equal(r.status,201,JSON.stringify(r.body));reserva=r.body;
             assert.equal(reserva.leitorId,leitores[0].id);assert.equal(reserva.status,'Pendente');
             assert.equal(reserva.dataLimiteRetirada,somarDias(reserva.dataReserva,7));
-            assert.equal(reserva.dataPrevistaDevolucao,somarDias(reserva.dataReserva,30));
+            assert.equal(reserva.dataPrevistaDevolucao,null);
             assert.equal(reserva.emprestimoId,null);
             assert.equal((await banco.query('SELECT status FROM exemplares WHERE id=$1',[reserva.exemplarId])).rows[0].status,'Reservado');
             assert.equal((await api('/api/meus-emprestimos',leitores[0].cookie)).body.length,0);
@@ -125,15 +125,17 @@ test('PostgreSQL: perfis, isolamento dos três Centros e ciclo completo de reser
             assert.equal((await api(`/api/reservas/${reserva.id}/retirar`,leitores[0].cookie,{})).status,403);
             assert.equal((await api('/api/reservas',leitores[0].cookie,{exemplarId:reserva.exemplarId})).status,409);
         });
-        await t.test('retirada confirmada mantém a devolução prevista 30 dias após a reserva', async () => {
+        await t.test('retirada no último dia concede 30 dias completos a partir da confirmação', async () => {
             await banco.query("UPDATE reservas SET criada_em=($2::date::timestamp AT TIME ZONE 'America/Fortaleza') WHERE id=$1",
                 [reserva.id,somarDias(hojeCivil(),-7)]);
             const reservaAtual=(await api('/api/minhas-reservas',leitores[0].cookie)).body.find(item=>item.id===reserva.id);
             assert.equal(reservaAtual.dataLimiteRetirada,hojeCivil());
+            assert.equal(reservaAtual.dataPrevistaDevolucao,null);
             const r=await api(`/api/reservas/${reserva.id}/retirar`,coords[0],{});
             assert.equal(r.status,200,JSON.stringify(r.body));assert.equal(r.body.status,'Retirada');
             assert.equal(r.body.dataEmprestimo,hojeCivil());
-            assert.equal(r.body.dataPrevistaDevolucao,somarDias(reservaAtual.dataReserva,30));
+            assert.equal(r.body.dataPrevistaDevolucao,somarDias(r.body.dataEmprestimo,30));
+            assert.notEqual(r.body.dataPrevistaDevolucao,somarDias(reservaAtual.dataReserva,30));
             assert.equal((await api(`/api/reservas/${reserva.id}/retirar`,coords[0],{})).status,409);
             assert.equal((await api(`/api/reservas/${reserva.id}/cancelar`,leitores[0].cookie,{})).status,409);
             const historico=await api('/api/meus-emprestimos',leitores[0].cookie);assert.equal(historico.body.length,1);

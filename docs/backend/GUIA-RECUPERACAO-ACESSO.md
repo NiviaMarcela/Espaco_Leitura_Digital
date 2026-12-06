@@ -66,6 +66,8 @@ Referência de segurança: [OWASP — Forgot Password Cheat Sheet](https://cheat
 
 ## Diagnóstico da troca de senha temporária (08/11/2026)
 
+Atualização de 06/12/2026: a troca da própria senha e a criação/redefinição de acesso pela tela de Leitores agora gravam a senha e revogam sessões na mesma transação. Falhas antes da confirmação desfazem as alterações; a conta fica bloqueada durante a conferência e troca para serializar alterações concorrentes. Esse bloqueio é interno e temporário, não uma inativação da conta. Veja [o funcionamento e os testes](CORRECOES-PRAZO-E-SENHAS.md).
+
 A tela Alterar senha agora mostra o e-mail da conta conectada, diferencia a senha usada para entrar da nova senha, oferece Mostrar senhas e permite sair para entrar novamente. O salvamento aguarda a consulta da sessão e impede envios simultâneos. O ID da conta exibida acompanha o pedido; se a sessão tiver mudado para outra conta, a API recusa a alteração com uma mensagem específica.
 
 Após confirmação de sucesso pela API, a tela segue diretamente para a área do perfil. Não depende de uma segunda consulta para apresentar sucesso. Em falhas de rede, orienta testar o login com a nova senha antes de repetir a troca, pois a gravação pode já ter ocorrido.

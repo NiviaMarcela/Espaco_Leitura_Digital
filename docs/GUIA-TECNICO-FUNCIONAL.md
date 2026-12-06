@@ -190,7 +190,7 @@ Os botões de relatório/gerar PDF utilizam `window.print()`: abrem a impressão
 | Limite pessoal | Até 10 exemplares somando reservas `Pendente` e empréstimos sem devolução. |
 | Disponibilidade | A cópia precisa estar disponível; empréstimos, reservas e doações atualizam a situação do exemplar. |
 | Retirada de reserva | Até a data da reserva + 7 dias, inclusive. Após essa data, a reserva é cancelada automaticamente e a cópia é liberada. |
-| Prazo após reserva | A devolução é prevista para **data da reserva + 30 dias**. A retirada registra o início do empréstimo, mas não reinicia o prazo. |
+| Prazo após reserva | A devolução é prevista para **data da confirmação da retirada + 30 dias**. Reservas pendentes não têm vencimento de empréstimo definido. |
 | Empréstimo direto | Devolução prevista para data de criação do empréstimo + 30 dias. |
 | Renovação | Nova previsão = dia da renovação + 30 dias; rejeita renovação que não estenda o prazo atual. Preserva o histórico de renovações. |
 | Atraso | Empréstimo aberto com previsão de devolução anterior ao dia atual. |
@@ -198,7 +198,7 @@ Os botões de relatório/gerar PDF utilizam `window.print()`: abrem a impressão
 | Concorrência | Transações, bloqueios de linhas e restrições únicas evitam conflitos nas operações implementadas. |
 | Atualização concorrente | Renovação/devolução usam o campo `versao`; uma tela desatualizada recebe conflito e precisa recarregar. |
 
-**Diferença em relação ao requisito anterior:** havia sido solicitado que os 30 dias começassem na confirmação da retirada. O código atual faz `somarDias(r.dataReserva, PRAZO_DIAS)` em `repositories/reservas.js`, e o teste de integração também espera esse comportamento. Esta análise documenta a diferença; não altera a regra.
+**Atualização de 06/12/2026:** o prazo foi alinhado ao requisito de 30 dias completos a partir da confirmação da retirada. Backend, mensagens e testes foram ajustados; empréstimos já gravados mantêm suas datas. A mesma atualização tornou atômicas a troca da própria senha e a criação/redefinição de acesso por Leitores. Veja [o registro das correções e da validação](backend/CORRECOES-PRAZO-E-SENHAS.md).
 
 Exemplo ilustrativo: reserva em **01/12/2026**, retirada em **05/12/2026**, devolução prevista em **31/12/2026** na implementação atual. Se o prazo começasse na retirada, seria **04/01/2027**.
 
@@ -367,7 +367,6 @@ Nesta análise foi executado **`node --test --test-reporter=dot`**, no backend, 
 
 | Ponto observado | Consequência / próxima decisão |
 | --- | --- |
-| Prazo da reserva contado desde a reserva | Confirmar com a equipe se deve voltar ao requisito de 30 dias desde a retirada. Alteração exige alinhar backend, textos e testes. |
 | Publicação de `frontend/pages` como pasta estática | Além das rotas protegidas como `/acervo.html`, existe o caminho direto `/pages/acervo/acervo.html`, que é entregue pelo middleware estático sem a mesma guarda de página. As APIs continuam protegidas. Convém separar a publicação de JS/CSS da entrega dos HTMLs protegidos. Constatação por leitura do código, sem teste HTTP adicional nesta análise. |
 | Capas por URL externa | Upload local de capas permanece uma evolução futura; a apresentação depende da disponibilidade das imagens externas. |
 | Bootstrap/ícones por CDN | Estilos e componentes dependem de acesso à CDN quando não estão no cache. |

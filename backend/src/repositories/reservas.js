@@ -11,8 +11,7 @@ const consulta = `SELECT r.id, r.leitor_id AS "leitorId", l.nome AS leitor,
     to_char((r.criada_em AT TIME ZONE 'America/Fortaleza')::date, 'YYYY-MM-DD') AS "dataReserva",
     to_char((r.criada_em AT TIME ZONE 'America/Fortaleza')::date + ${PRAZO_RETIRADA_DIAS}, 'YYYY-MM-DD') AS "dataLimiteRetirada",
     to_char(p.data_emprestimo, 'YYYY-MM-DD') AS "dataEmprestimo",
-    COALESCE(to_char(p.data_prevista_devolucao, 'YYYY-MM-DD'),
-        to_char((r.criada_em AT TIME ZONE 'America/Fortaleza')::date + ${PRAZO_DIAS}, 'YYYY-MM-DD')) AS "dataPrevistaDevolucao"
+    to_char(p.data_prevista_devolucao, 'YYYY-MM-DD') AS "dataPrevistaDevolucao"
     FROM reservas r JOIN leitores l ON l.id=r.leitor_id
     JOIN exemplares e ON e.id=r.exemplar_id JOIN livros b ON b.id=e.livro_id
     JOIN centros c ON c.id=e.centro_id
@@ -128,7 +127,7 @@ export function criarRepositorioReservas(banco, usuario, hoje = hojeCivil, { pes
                     if (!administrador.rowCount) throw erroHttp(409, 'Leitor e exemplar precisam pertencer ao mesmo Centro.');
                 }
                 const data = hoje();
-                const prazo = somarDias(r.dataReserva, PRAZO_DIAS);
+                const prazo = somarDias(data, PRAZO_DIAS);
                 const p = await c.query(`INSERT INTO emprestimos(leitor_id, exemplar_id, data_emprestimo, data_prevista_devolucao, aprovado_por)
                     VALUES ($1,$2,$3,$4,$5) RETURNING id`, [r.leitorId, r.exemplarId, data, prazo, usuario.id]);
                 await c.query("UPDATE reservas SET status='Retirada', encerrada_em=now(), emprestimo_id=$2 WHERE id=$1", [id, p.rows[0].id]);

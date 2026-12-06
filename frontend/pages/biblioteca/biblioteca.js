@@ -181,7 +181,7 @@ async function abrirReserva(livro) {
         `${exemplar.centro} · ${exemplar.codigo}${exemplar.localizacao ? ` · ${exemplar.localizacao}` : ''}`,
         String(exemplar.id)
     )));
-    elemento('avisoReserva').textContent = 'Retire a cópia em até 7 dias. A devolução está prevista para 30 dias após a reserva.';
+    elemento('avisoReserva').textContent = 'Retire a cópia em até 7 dias. O prazo de 30 dias para devolução começa na confirmação da retirada.';
     bootstrap.Modal.getOrCreateInstance(modalReserva).show();
 }
 

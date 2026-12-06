@@ -8,6 +8,7 @@ A interface usa HTML, CSS, JavaScript e Bootstrap no navegador e conversa com um
 
 | Caminho | Conteúdo |
 | --- | --- |
+| [backend/CORRECOES-PRAZO-E-SENHAS.md](backend/CORRECOES-PRAZO-E-SENHAS.md) | Correções de 06/12/2026: 30 dias após a retirada e alterações de senha em transação |
 | [frontend/EDUCADOR-E-MENU-USUARIOS.md](frontend/EDUCADOR-E-MENU-USUARIOS.md) | Atualização de 06/12/2026: perfil Educador e acesso a Usuários pelos menus da Biblioteca |
 | [GUIA-TECNICO-FUNCIONAL.md](GUIA-TECNICO-FUNCIONAL.md) | Análise de 01/12/2026: funcionalidades atuais, permissões, tecnologias, arquitetura, banco e catálogo completo da API |
 | [MAPA-ARQUIVOS.md](MAPA-ARQUIVOS.md) | Responsabilidade de cada arquivo versionado, incluindo telas, backend, migrações, testes e documentação |

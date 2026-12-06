@@ -36,6 +36,21 @@ const hashToken = token => createHash('sha256').update(token).digest('hex');
 const normalizarEmail = email => String(email ?? '').trim().toLowerCase();
 
 export function criarRepositorioAutenticacao(banco) {
+    async function transacao(operacao) {
+        const conexao = await banco.connect();
+        try {
+            await conexao.query('BEGIN');
+            const resultado = await operacao(conexao);
+            await conexao.query('COMMIT');
+            return resultado;
+        } catch (erro) {
+            await conexao.query('ROLLBACK').catch(() => {});
+            throw erro;
+        } finally {
+            conexao.release();
+        }
+    }
+
     function usuarioPublico(usuario) {
         return {
             id: usuario.id,
@@ -143,42 +158,49 @@ export function criarRepositorioAutenticacao(banco) {
         async alterarSenha(usuarioId, token, senhaAtual, novaSenha) {
             validarSenha(novaSenha, 'Nova senha');
             if (senhaAtual === novaSenha) throw erroHttp(400, 'A nova senha precisa ser diferente da senha atual.');
-            const resultado = await banco.query('SELECT senha_hash FROM usuarios WHERE id=$1 AND ativo=true', [usuarioId]);
-            if (!resultado.rows[0] || !await verificarSenha(senhaAtual, resultado.rows[0].senha_hash)) {
-                throw erroHttp(400, 'A senha atual está incorreta.');
-            }
-            const atualizada = await banco.query(`UPDATE usuarios SET senha_hash=$2, trocar_senha=false
-                WHERE id=$1 RETURNING id`, [usuarioId, await hashSenha(novaSenha)]);
-            if (!atualizada.rowCount) throw erroHttp(401, 'Faça login novamente para trocar a senha.');
-            await banco.query(`DELETE FROM sessoes WHERE usuario_id=$1 AND token_hash<>$2`,
-                [usuarioId, hashToken(token)]);
-            return true;
+            return transacao(async conexao => {
+                // Serializa a conferência e a troca com outras alterações da mesma conta.
+                const resultado = await conexao.query('SELECT senha_hash FROM usuarios WHERE id=$1 AND ativo=true FOR UPDATE', [usuarioId]);
+                if (!resultado.rows[0] || !await verificarSenha(senhaAtual, resultado.rows[0].senha_hash)) {
+                    throw erroHttp(400, 'A senha atual está incorreta.');
+                }
+                const atualizada = await conexao.query(`UPDATE usuarios SET senha_hash=$2, trocar_senha=false
+                    WHERE id=$1 RETURNING id`, [usuarioId, await hashSenha(novaSenha)]);
+                if (!atualizada.rowCount) throw erroHttp(401, 'Faça login novamente para trocar a senha.');
+                await conexao.query(`DELETE FROM sessoes WHERE usuario_id=$1 AND token_hash<>$2`,
+                    [usuarioId, hashToken(token)]);
+                return true;
+            });
         },
 
         async definirAcessoLeitor(leitorId, senhaInicial, centroId = null) {
             validarSenha(senhaInicial, 'Senha inicial');
-            const resultado = await banco.query(`SELECT id, email, nome, status
-                FROM leitores WHERE id=$1 AND ($2::integer IS NULL OR centro_id=$2)`, [leitorId, centroId]);
-            const leitor = resultado.rows[0];
-            if (!leitor) throw erroHttp(404, 'Leitor não encontrado.');
-            if (leitor.status !== 'Ativo') throw erroHttp(409, 'Ative o cadastro do leitor antes de criar o acesso.');
-            const email = normalizarEmail(leitor.email);
-            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-                throw erroHttp(400, 'Cadastre um e-mail válido no perfil do leitor antes de criar o acesso.');
-            }
+            const senhaHash = await hashSenha(senhaInicial);
             try {
-                const acesso = await banco.query(`INSERT INTO usuarios(email, senha_hash, perfil, leitor_id, trocar_senha)
-                    VALUES ($1,$2,'leitor',$3,true)
-                    ON CONFLICT (leitor_id) DO UPDATE SET email=EXCLUDED.email,
-                        senha_hash=EXCLUDED.senha_hash, trocar_senha=true
-                    WHERE usuarios.perfil='leitor' RETURNING id`,
-                [email, await hashSenha(senhaInicial), leitorId]);
-                if (!acesso.rowCount) throw erroHttp(403, 'Não é permitido redefinir senhas da equipe pela gestão de leitores.');
+                await transacao(async conexao => {
+                    // Mesma ordem da gestão: leitor primeiro, depois a conta no INSERT/UPDATE.
+                    const resultado = await conexao.query(`SELECT id, email, nome, status
+                        FROM leitores WHERE id=$1 AND ($2::integer IS NULL OR centro_id=$2) FOR UPDATE`, [leitorId, centroId]);
+                    const leitor = resultado.rows[0];
+                    if (!leitor) throw erroHttp(404, 'Leitor não encontrado.');
+                    if (leitor.status !== 'Ativo') throw erroHttp(409, 'Ative o cadastro do leitor antes de criar o acesso.');
+                    const email = normalizarEmail(leitor.email);
+                    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                        throw erroHttp(400, 'Cadastre um e-mail válido no perfil do leitor antes de criar o acesso.');
+                    }
+                    const acesso = await conexao.query(`INSERT INTO usuarios(email, senha_hash, perfil, leitor_id, trocar_senha)
+                        VALUES ($1,$2,'leitor',$3,true)
+                        ON CONFLICT (leitor_id) DO UPDATE SET email=EXCLUDED.email,
+                            senha_hash=EXCLUDED.senha_hash, trocar_senha=true
+                        WHERE usuarios.perfil='leitor' RETURNING id`,
+                    [email, senhaHash, leitorId]);
+                    if (!acesso.rowCount) throw erroHttp(403, 'Não é permitido redefinir senhas da equipe pela gestão de leitores.');
+                    await conexao.query('DELETE FROM sessoes WHERE usuario_id=$1', [acesso.rows[0].id]);
+                });
             } catch (erro) {
                 if (erro.code === '23505') throw erroHttp(409, 'Este e-mail já está associado a outra conta.');
                 throw erro;
             }
-            await banco.query('DELETE FROM sessoes WHERE usuario_id=(SELECT id FROM usuarios WHERE leitor_id=$1)', [leitorId]);
         }
     };
 }
