@@ -10,7 +10,6 @@ A interface usa HTML, CSS, JavaScript e Bootstrap no navegador e conversa com um
 | --- | --- |
 | [GUIA-TECNICO-FUNCIONAL.md](GUIA-TECNICO-FUNCIONAL.md) | Análise de 01/12/2026: funcionalidades atuais, permissões, tecnologias, arquitetura, banco e catálogo completo da API |
 | [MAPA-ARQUIVOS.md](MAPA-ARQUIVOS.md) | Responsabilidade de cada arquivo versionado, incluindo telas, backend, migrações, testes e documentação |
-| [ROTEIRO-APRESENTACAO.md](ROTEIRO-APRESENTACAO.md) | Roteiro de 12 a 15 minutos, demonstração, perguntas prováveis e checklist para apresentação |
 | [diagramas/README.md](diagramas/README.md) | Diagramas BPMN para slides: visão geral e quatro fluxos de apoio, com PNG 4K, SVG e BPMN editável |
 | [arquitetura.md](arquitetura.md) | Como o sistema funciona: stack, fluxo de uma requisição, modelo de dados, perfis de acesso e segurança |
 | [organizacao.md](organizacao.md) | Onde está cada coisa no repositório e as convenções para alterar |
