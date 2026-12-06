@@ -56,6 +56,8 @@ for(const perfil of ['admin','coordenador','professor','funcionario','leitor']) 
     assert.ok(avatar);
     assert.equal(avatar.querySelector('i').className,'bi bi-person-fill fs-4');
     assert.equal(identificacao.querySelector('strong').textContent,'Usuário teste');
+    assert.equal(identificacao.querySelector('span').textContent,
+        ({admin:'Administrador',coordenador:'Coordenador',professor:'Educador',funcionario:'Outro',leitor:'Leitor'})[perfil]);
 });
 
 test('telas com identificação de usuário exibem o ícone desde o carregamento',()=>{
@@ -63,10 +65,20 @@ test('telas com identificação de usuário exibem o ícone desde o carregamento
         'leitores.html','livroVivo.html','meusEmprestimos.html','Relatorios.html','reservas.html','usuarios.html']){
         const html=lerPagina(arquivo.replace(/\.html$/,''));
         assert.match(html,/class="user-avatar"[^>]*>[\s\S]*?class="bi bi-person-fill fs-4"/,arquivo);
+        if (['biblioteca.html','meusEmprestimos.html'].includes(arquivo)) {
+            const menus=[...html.matchAll(/<nav\b[^>]*>([\s\S]*?)<\/nav>/g)];
+            assert.equal(menus.length,2,`${arquivo}: menus desktop e celular`);
+            for (const [,menu] of menus) {
+                const links=[...menu.matchAll(/<a\b[^>]*href="\/usuarios\.html"[^>]*>[\s\S]*?<\/a>/g)];
+                assert.equal(links.length,1,`${arquivo}: Usuários em cada menu`);
+                assert.match(links[0][0],/data-usuarios-only hidden/);
+                assert.match(links[0][0],/data-solicitacoes-senha-count/);
+            }
+        }
     }
 });
 
-for(const perfil of ['professor','funcionario','coordenador']) test(perfil+' recebe os menus permitidos',async()=>{
+for(const perfil of ['admin','coordenador','professor','funcionario','leitor']) test(perfil+' recebe os menus permitidos',async()=>{
     const admin={hidden:false},dashboard={hidden:false},gestao={hidden:true},usuarios={hidden:true},relatorios={hidden:true};
     const linkReservas={attributes:{},setAttribute(nome,valor){this.attributes[nome]=valor;}};
     const contador={hidden:true,textContent:'',parentElement:linkReservas};
@@ -89,11 +101,18 @@ for(const perfil of ['professor','funcionario','coordenador']) test(perfil+' rec
     });
     vm.runInContext(readFileSync(new URL('../../frontend/shared/js/auth-ui.js',import.meta.url),'utf8'),contexto);
     await new Promise(resolve=>setImmediate(resolve));
-    assert.equal(admin.hidden,true);assert.equal(dashboard.hidden,perfil!=='coordenador');assert.equal(usuarios.hidden,perfil!=='coordenador');assert.equal(gestao.hidden,false);assert.equal(relatorios.hidden,!['professor','coordenador','funcionario'].includes(perfil));
+    const responsavel=['admin','coordenador'].includes(perfil);
+    const equipe=['admin','coordenador','professor','funcionario'].includes(perfil);
+    assert.equal(admin.hidden,perfil!=='admin');assert.equal(dashboard.hidden,!responsavel);assert.equal(usuarios.hidden,!responsavel);assert.equal(gestao.hidden,!equipe);assert.equal(relatorios.hidden,!equipe);
+    if (equipe) {
     assert.equal(contador.hidden,false);assert.equal(contador.textContent,'2');assert.equal(linkReservas.attributes['aria-label'],'Reservas, 2 aguardando retirada');
     assert.equal(contadorDevolucoes.hidden,false);
     assert.equal(contadorDevolucoes.textContent,'2');
     assert.equal(linkDevolucoes.attributes['aria-label'],'Devoluções, 1 vencido(s) e 1 vencendo nos próximos 7 dias');
+    } else {
+        assert.equal(contador.hidden,true);
+        assert.equal(contadorDevolucoes.hidden,true);
+    }
     assert.deepEqual(redirecionamentos,[]);
 });
 

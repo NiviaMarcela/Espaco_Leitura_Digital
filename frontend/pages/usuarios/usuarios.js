@@ -35,7 +35,7 @@ async function carregar() {
     for (const usuario of usuarios) {
         const linha = el('tabelaUsuarios').insertRow();
         for (const valor of [usuario.nome, usuario.email,
-            ({ admin:'Administrador', coordenador:'Coordenador', professor:'Professor', funcionario:'Outro', leitor:'Leitor' })[usuario.perfil],
+            ({ admin:'Administrador', coordenador:'Coordenador', professor:'Educador', funcionario:'Outro', leitor:'Leitor' })[usuario.perfil],
             usuario.centro || 'Todos os Centros', usuario.ativo ? 'Ativo' : 'Inativo']) linha.insertCell().textContent = valor;
         const acoes = linha.insertCell();
 
@@ -84,7 +84,7 @@ async function iniciar() {
     try {
         usuarioAtual = await api('/auth/me');
         if (usuarioAtual.perfil === 'coordenador') {
-            el('perfilUsuario').replaceChildren(...['coordenador','professor','funcionario'].map(p => new Option(({coordenador:'Coordenador',professor:'Professor',funcionario:'Outro'})[p],p)));
+            el('perfilUsuario').replaceChildren(...['coordenador','professor','funcionario'].map(p => new Option(({coordenador:'Coordenador',professor:'Educador',funcionario:'Outro'})[p],p)));
         }
         for (const c of await api('/centros')) el('centroUsuario').add(new Option(c.nome,c.id));
         await carregar(); atualizarPerfil(); el('salvarUsuario').disabled = false;
@@ -163,7 +163,7 @@ async function carregarRecuperacoes() {
             : '';
         for(const pedido of pedidos) {
             const linha=el('tabelaRecuperacoes').insertRow();
-            for(const texto of [new Date(pedido.criadaEm).toLocaleString('pt-BR'),pedido.nome,pedido.email,({admin:'Administrador',coordenador:'Coordenador',professor:'Professor',funcionario:'Outro',leitor:'Leitor'})[pedido.perfil]+' / '+(pedido.centro || 'Todos os Centros')])linha.insertCell().textContent=texto;
+            for(const texto of [new Date(pedido.criadaEm).toLocaleString('pt-BR'),pedido.nome,pedido.email,({admin:'Administrador',coordenador:'Coordenador',professor:'Educador',funcionario:'Outro',leitor:'Leitor'})[pedido.perfil]+' / '+(pedido.centro || 'Todos os Centros')])linha.insertCell().textContent=texto;
             const acoes=linha.insertCell();
             const atender=document.createElement('button');atender.type='button';atender.className='btn btn-warning btn-sm me-2';atender.textContent='Verificar e atender';atender.disabled=!pedido.ativo;
             atender.addEventListener('click',()=>abrirSenha({id:pedido.usuarioId,nome:pedido.nome},pedido));acoes.append(atender);

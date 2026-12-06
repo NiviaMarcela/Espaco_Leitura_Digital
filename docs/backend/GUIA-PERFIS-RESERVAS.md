@@ -1,13 +1,15 @@
 # Perfis, Centros e reservas
 
+Atualização de 06/12/2026: o perfil antes exibido como Professor agora se chama **Educador**. O identificador interno `professor` e as permissões foram preservados. Veja [a mudança de nome e o menu Usuários na Biblioteca](../frontend/EDUCADOR-E-MENU-USUARIOS.md).
+
 ## O que mudou
 
 | Perfil | Acesso |
 | --- | --- |
 | Administrador (`admin`) | Todos os Centros, reservas pessoais nos três Centros e gestão de usuários. Sem limite de quantidade de contas. |
 | Coordenador (`coordenador`) | Dashboard, acervo, leitores, reservas, empréstimos e devoluções somente do Centro vinculado, incluindo suas reservas pessoais. Sem limite de contas. Pode cadastrar coordenadores, professores e funcionários do próprio Centro. |
-| Professor (`professor`) | Biblioteca, acervo, leitores, empréstimos e devoluções do próprio Centro. Sem Dashboard nem gestão de usuários. |
-| Outro (`funcionario`) | Mesmos acessos do Professor: Biblioteca, Acervo, Leitores, Reservas, Empréstimos, Devoluções e Relatórios do próprio Centro. |
+| Educador (`professor`) | Biblioteca, Acervo/Categorias, Leitores, Reservas, Empréstimos, Devoluções e Relatórios do próprio Centro. Sem Dashboard, Livro Vivo ou gestão de usuários. |
+| Outro (`funcionario`) | Mesmos acessos do Educador: Biblioteca, Acervo/Categorias, Leitores, Reservas, Empréstimos, Devoluções e Relatórios do próprio Centro. |
 | Leitor (`leitor`) | Biblioteca do próprio Centro, suas reservas e seu histórico de empréstimos. Sem menus de gestão. |
 
 Os Centros são CE Maranhão, CE Piauí e CE Bahia. A sessão recupera o Centro do coordenador ou do cadastro do leitor em cada requisição. Um ID digitado manualmente não concede acesso a outro Centro.

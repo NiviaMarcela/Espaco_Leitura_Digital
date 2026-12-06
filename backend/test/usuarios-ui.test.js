@@ -88,6 +88,8 @@ test('atendimento exige confirmação da identidade e usa a solicitação corret
 test('coordenador recebe perfis locais e ações de equipe e consulta recuperação',async()=>{
     const {get,pedidos}=await preparar('coordenador');
     assert.deepEqual(get('perfilUsuario').children.map(o=>o.value),['coordenador','professor','funcionario']);
+    assert.deepEqual(get('perfilUsuario').children.map(o=>o.textContent),['Coordenador','Educador','Outro']);
+    assert.equal(get('tabelaUsuarios').children[0].children[2].textContent,'Educador');
     assert.equal(pedidos.some(p=>p.url==='/api/recuperacoes'),true);
     const acoes=get('tabelaUsuarios').children[0].children[5];
     assert.equal(acoes.children.length,3);assert.deepEqual(acoes.children.map(b=>b.textContent),['Editar','Redefinir senha','Inativar']);

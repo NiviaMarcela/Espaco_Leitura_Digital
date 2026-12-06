@@ -63,7 +63,7 @@ async function carregarUsuario() {
             identificacao.replaceChildren(avatar, detalhes);
         }
         nome.textContent = usuario.nome || usuario.email;
-        perfil.textContent = ({ admin: 'Administrador', coordenador: 'Coordenador', professor: 'Professor', funcionario: 'Outro', leitor: 'Leitor' })[usuario.perfil];
+        perfil.textContent = ({ admin: 'Administrador', coordenador: 'Coordenador', professor: 'Educador', funcionario: 'Outro', leitor: 'Leitor' })[usuario.perfil];
         const alterar = document.createElement('a');
         alterar.href = '/alterarSenha.html';
         alterar.className = 'btn btn-secondary-custom btn-sm ms-2';
