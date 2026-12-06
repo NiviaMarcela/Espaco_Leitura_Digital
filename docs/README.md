@@ -2,12 +2,16 @@
 
 Sistema de biblioteca do Instituto Janela para o Mundo. Ele gerencia o acervo de obras físicas de três Centros de Educação (Maranhão, Piauí e Bahia): cadastro de livros e exemplares, reservas, empréstimos, devoluções, baixas, contas de acesso e doações pelo Livro Vivo.
 
-A interface roda no navegador, sem dependência de frameworks, e conversa com uma API em Node.js que consulta um banco PostgreSQL. Tudo funciona em um único computador por padrão, na porta 3001.
+A interface usa HTML, CSS, JavaScript e Bootstrap no navegador e conversa com uma API em Node.js/Express que consulta um banco PostgreSQL. Tudo funciona em um único computador por padrão, na porta 3001.
 
 ## Mapa da documentação
 
 | Caminho | Conteúdo |
 | --- | --- |
+| [GUIA-TECNICO-FUNCIONAL.md](GUIA-TECNICO-FUNCIONAL.md) | Análise de 01/12/2026: funcionalidades atuais, permissões, tecnologias, arquitetura, banco e catálogo completo da API |
+| [MAPA-ARQUIVOS.md](MAPA-ARQUIVOS.md) | Responsabilidade de cada arquivo versionado, incluindo telas, backend, migrações, testes e documentação |
+| [ROTEIRO-APRESENTACAO.md](ROTEIRO-APRESENTACAO.md) | Roteiro de 12 a 15 minutos, demonstração, perguntas prováveis e checklist para apresentação |
+| [diagramas/README.md](diagramas/README.md) | Diagramas BPMN para slides: visão geral e quatro fluxos de apoio, com PNG 4K, SVG e BPMN editável |
 | [arquitetura.md](arquitetura.md) | Como o sistema funciona: stack, fluxo de uma requisição, modelo de dados, perfis de acesso e segurança |
 | [organizacao.md](organizacao.md) | Onde está cada coisa no repositório e as convenções para alterar |
 | [tutoriais/primeiros-passos.md](tutoriais/primeiros-passos.md) | Subir o ambiente do zero: banco, migrações, administrador e servidor |

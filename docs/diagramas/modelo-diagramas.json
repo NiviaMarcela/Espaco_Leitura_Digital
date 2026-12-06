@@ -1,0 +1,2238 @@
+[
+  {
+    "slug": "01-visao-geral",
+    "title": "Fluxo geral do projeto",
+    "subtitle": "Do catálogo público à circulação e à gestão dos três Centros.",
+    "notes": [
+      "Acesso: cadastro, login e senha temporária. Recuperação assistida detalhada no diagrama 05.",
+      "A API aplica perfil e Centro. Administrador: três Centros • demais contas: próprio Centro."
+    ],
+    "pools": [
+      {
+        "id": "G",
+        "name": "Espaço de Leitura Digital",
+        "x": 56,
+        "y": 210,
+        "w": 1808,
+        "h": 650,
+        "lanes": []
+      }
+    ],
+    "nodes": [
+      {
+        "id": "inicio",
+        "type": "startEvent",
+        "name": "Início",
+        "x": 178,
+        "y": 488,
+        "w": 44,
+        "h": 44,
+        "lane": null,
+        "tone": "teal",
+        "label": {
+          "x": 100,
+          "y": 547,
+          "w": 200,
+          "h": 64
+        },
+        "process": 0
+      },
+      {
+        "id": "portal",
+        "type": "task",
+        "name": "Consultar portal\ne catálogo",
+        "x": 290,
+        "y": 460,
+        "w": 210,
+        "h": 100,
+        "lane": null,
+        "tone": "blue",
+        "label": null,
+        "process": 0
+      },
+      {
+        "id": "entrar",
+        "type": "exclusiveGateway",
+        "name": "Entrar no\nsistema?",
+        "x": 538,
+        "y": 478,
+        "w": 64,
+        "h": 64,
+        "lane": null,
+        "tone": "amber",
+        "label": {
+          "x": 485,
+          "y": 385,
+          "w": 170,
+          "h": 65
+        },
+        "process": 0
+      },
+      {
+        "id": "acesso",
+        "type": "subProcess",
+        "name": "Acessar conta\ne validar perfil",
+        "x": 670,
+        "y": 460,
+        "w": 230,
+        "h": 100,
+        "lane": null,
+        "tone": "purple",
+        "label": null,
+        "process": 0
+      },
+      {
+        "id": "opcao",
+        "type": "exclusiveGateway",
+        "name": "Qual operação?",
+        "x": 1008,
+        "y": 478,
+        "w": 64,
+        "h": 64,
+        "lane": null,
+        "tone": "amber",
+        "label": {
+          "x": 925,
+          "y": 400,
+          "w": 230,
+          "h": 64
+        },
+        "process": 0
+      },
+      {
+        "id": "biblioteca",
+        "type": "subProcess",
+        "name": "Biblioteca e circulação\nReserva • retirada • retorno",
+        "x": 1240,
+        "y": 260,
+        "w": 310,
+        "h": 110,
+        "lane": null,
+        "tone": "teal",
+        "label": null,
+        "process": 0
+      },
+      {
+        "id": "gestao",
+        "type": "subProcess",
+        "name": "Gestão do Centro\nCadastros e relatórios",
+        "x": 1240,
+        "y": 455,
+        "w": 310,
+        "h": 110,
+        "lane": null,
+        "tone": "purple",
+        "label": null,
+        "process": 0
+      },
+      {
+        "id": "vivo",
+        "type": "subProcess",
+        "name": "Livro Vivo\nDoação e possível retorno",
+        "x": 1240,
+        "y": 655,
+        "w": 310,
+        "h": 110,
+        "lane": null,
+        "tone": "pink",
+        "label": null,
+        "process": 0
+      },
+      {
+        "id": "publico",
+        "type": "endEvent",
+        "name": "Consulta pública\nconcluída",
+        "x": 548,
+        "y": 723,
+        "w": 44,
+        "h": 44,
+        "lane": null,
+        "tone": "teal",
+        "label": {
+          "x": 470,
+          "y": 782,
+          "w": 200,
+          "h": 64
+        },
+        "process": 0
+      },
+      {
+        "id": "fim1",
+        "type": "endEvent",
+        "name": "Operação\nconcluída",
+        "x": 1728,
+        "y": 293,
+        "w": 44,
+        "h": 44,
+        "lane": null,
+        "tone": "teal",
+        "label": {
+          "x": 1650,
+          "y": 352,
+          "w": 200,
+          "h": 64
+        },
+        "process": 0
+      },
+      {
+        "id": "fim2",
+        "type": "endEvent",
+        "name": "Gestão\nconcluída",
+        "x": 1728,
+        "y": 488,
+        "w": 44,
+        "h": 44,
+        "lane": null,
+        "tone": "teal",
+        "label": {
+          "x": 1650,
+          "y": 547,
+          "w": 200,
+          "h": 64
+        },
+        "process": 0
+      },
+      {
+        "id": "fim3",
+        "type": "endEvent",
+        "name": "Movimentação\nregistrada",
+        "x": 1728,
+        "y": 688,
+        "w": 44,
+        "h": 44,
+        "lane": null,
+        "tone": "teal",
+        "label": {
+          "x": 1650,
+          "y": 747,
+          "w": 200,
+          "h": 64
+        },
+        "process": 0
+      }
+    ],
+    "edges": [
+      {
+        "id": "F_1",
+        "from": "inicio",
+        "to": "portal",
+        "points": [
+          [
+            222,
+            510
+          ],
+          [
+            290,
+            510
+          ]
+        ],
+        "name": "",
+        "label": null
+      },
+      {
+        "id": "F_2",
+        "from": "portal",
+        "to": "entrar",
+        "points": [
+          [
+            500,
+            510
+          ],
+          [
+            538,
+            510
+          ]
+        ],
+        "name": "",
+        "label": null
+      },
+      {
+        "id": "F_3",
+        "from": "entrar",
+        "to": "acesso",
+        "points": [
+          [
+            602,
+            510
+          ],
+          [
+            670,
+            510
+          ]
+        ],
+        "name": "Sim",
+        "label": {
+          "x": 610,
+          "y": 475,
+          "w": 50,
+          "h": 24
+        }
+      },
+      {
+        "id": "F_4",
+        "from": "entrar",
+        "to": "publico",
+        "points": [
+          [
+            570,
+            542
+          ],
+          [
+            570,
+            723
+          ]
+        ],
+        "name": "Não",
+        "label": {
+          "x": 585,
+          "y": 614,
+          "w": 55,
+          "h": 24
+        }
+      },
+      {
+        "id": "F_5",
+        "from": "acesso",
+        "to": "opcao",
+        "points": [
+          [
+            900,
+            510
+          ],
+          [
+            1008,
+            510
+          ]
+        ],
+        "name": "",
+        "label": null
+      },
+      {
+        "id": "F_6",
+        "from": "opcao",
+        "to": "biblioteca",
+        "points": [
+          [
+            1040,
+            478
+          ],
+          [
+            1040,
+            315
+          ],
+          [
+            1240,
+            315
+          ]
+        ],
+        "name": "Todos os perfis",
+        "label": {
+          "x": 1058,
+          "y": 276,
+          "w": 180,
+          "h": 24
+        }
+      },
+      {
+        "id": "F_7",
+        "from": "opcao",
+        "to": "gestao",
+        "points": [
+          [
+            1072,
+            510
+          ],
+          [
+            1240,
+            510
+          ]
+        ],
+        "name": "Equipe autorizada",
+        "label": {
+          "x": 1076,
+          "y": 468,
+          "w": 160,
+          "h": 45
+        }
+      },
+      {
+        "id": "F_8",
+        "from": "opcao",
+        "to": "vivo",
+        "points": [
+          [
+            1040,
+            542
+          ],
+          [
+            1040,
+            710
+          ],
+          [
+            1240,
+            710
+          ]
+        ],
+        "name": "Admin. / coord.",
+        "label": {
+          "x": 1058,
+          "y": 669,
+          "w": 180,
+          "h": 24
+        }
+      },
+      {
+        "id": "F_9",
+        "from": "biblioteca",
+        "to": "fim1",
+        "points": [
+          [
+            1550,
+            315
+          ],
+          [
+            1728,
+            315
+          ]
+        ],
+        "name": "",
+        "label": null
+      },
+      {
+        "id": "F_10",
+        "from": "gestao",
+        "to": "fim2",
+        "points": [
+          [
+            1550,
+            510
+          ],
+          [
+            1728,
+            510
+          ]
+        ],
+        "name": "",
+        "label": null
+      },
+      {
+        "id": "F_11",
+        "from": "vivo",
+        "to": "fim3",
+        "points": [
+          [
+            1550,
+            710
+          ],
+          [
+            1728,
+            710
+          ]
+        ],
+        "name": "",
+        "label": null
+      }
+    ]
+  },
+  {
+    "slug": "02-acesso-e-perfis",
+    "title": "Acesso e permissões",
+    "subtitle": "Cadastro público, autenticação e liberação das funções permitidas.",
+    "notes": [
+      "Cadastro público: Aluno ou Comunidade • Centro e nascimento obrigatórios • senha de 8 a 128 caracteres.",
+      "A conta da equipe é cadastrada por responsável autorizado. Esqueceu a senha? Veja o diagrama 05."
+    ],
+    "pools": [
+      {
+        "id": "A",
+        "name": "Acesso ao sistema",
+        "x": 56,
+        "y": 210,
+        "w": 1808,
+        "h": 650,
+        "lanes": [
+          {
+            "id": "pessoa",
+            "name": "Pessoa",
+            "x": 96,
+            "y": 210,
+            "w": 1768,
+            "h": 300
+          },
+          {
+            "id": "api",
+            "name": "Sistema / API",
+            "x": 96,
+            "y": 510,
+            "w": 1768,
+            "h": 350
+          }
+        ]
+      }
+    ],
+    "nodes": [
+      {
+        "id": "inicio",
+        "type": "startEvent",
+        "name": "Início",
+        "x": 223,
+        "y": 318,
+        "w": 44,
+        "h": 44,
+        "lane": "pessoa",
+        "tone": "teal",
+        "label": {
+          "x": 145,
+          "y": 377,
+          "w": 200,
+          "h": 64
+        },
+        "process": 0
+      },
+      {
+        "id": "conta",
+        "type": "exclusiveGateway",
+        "name": "Possui conta?",
+        "x": 328,
+        "y": 308,
+        "w": 64,
+        "h": 64,
+        "lane": "pessoa",
+        "tone": "amber",
+        "label": {
+          "x": 265,
+          "y": 395,
+          "w": 190,
+          "h": 40
+        },
+        "process": 0
+      },
+      {
+        "id": "cadastro",
+        "type": "subProcess",
+        "name": "Realizar cadastro\npúblico de leitor",
+        "x": 485,
+        "y": 290,
+        "w": 220,
+        "h": 100,
+        "lane": "pessoa",
+        "tone": "teal",
+        "label": null,
+        "process": 0
+      },
+      {
+        "id": "login",
+        "type": "task",
+        "name": "Informar e-mail\ne senha",
+        "x": 785,
+        "y": 290,
+        "w": 220,
+        "h": 100,
+        "lane": "pessoa",
+        "tone": "teal",
+        "label": null,
+        "process": 0
+      },
+      {
+        "id": "autenticar",
+        "type": "task",
+        "name": "Validar conta\ne senha",
+        "x": 785,
+        "y": 590,
+        "w": 220,
+        "h": 100,
+        "lane": "api",
+        "tone": "blue",
+        "label": null,
+        "process": 0
+      },
+      {
+        "id": "valido",
+        "type": "exclusiveGateway",
+        "name": "Acesso válido?",
+        "x": 1083,
+        "y": 608,
+        "w": 64,
+        "h": 64,
+        "lane": "api",
+        "tone": "amber",
+        "label": {
+          "x": 1000,
+          "y": 530,
+          "w": 230,
+          "h": 64
+        },
+        "process": 0
+      },
+      {
+        "id": "temporaria",
+        "type": "exclusiveGateway",
+        "name": "Senha\ntemporária?",
+        "x": 1298,
+        "y": 608,
+        "w": 64,
+        "h": 64,
+        "lane": "api",
+        "tone": "amber",
+        "label": {
+          "x": 1215,
+          "y": 530,
+          "w": 230,
+          "h": 64
+        },
+        "process": 0
+      },
+      {
+        "id": "trocar",
+        "type": "task",
+        "name": "Trocar senha\ntemporária",
+        "x": 1300,
+        "y": 290,
+        "w": 245,
+        "h": 100,
+        "lane": "pessoa",
+        "tone": "teal",
+        "label": null,
+        "process": 0
+      },
+      {
+        "id": "liberar",
+        "type": "task",
+        "name": "Liberar funções\npor perfil e Centro",
+        "x": 1590,
+        "y": 590,
+        "w": 230,
+        "h": 100,
+        "lane": "api",
+        "tone": "purple",
+        "label": null,
+        "process": 0
+      },
+      {
+        "id": "negado",
+        "type": "endEvent",
+        "name": "Acesso recusado",
+        "x": 1093,
+        "y": 763,
+        "w": 44,
+        "h": 44,
+        "lane": "api",
+        "tone": "pink",
+        "label": {
+          "x": 1015,
+          "y": 822,
+          "w": 200,
+          "h": 64
+        },
+        "process": 0
+      },
+      {
+        "id": "fim",
+        "type": "endEvent",
+        "name": "Acesso liberado",
+        "x": 1683,
+        "y": 763,
+        "w": 44,
+        "h": 44,
+        "lane": "api",
+        "tone": "teal",
+        "label": {
+          "x": 1605,
+          "y": 822,
+          "w": 200,
+          "h": 64
+        },
+        "process": 0
+      }
+    ],
+    "edges": [
+      {
+        "id": "F_1",
+        "from": "inicio",
+        "to": "conta",
+        "points": [
+          [
+            267,
+            340
+          ],
+          [
+            328,
+            340
+          ]
+        ],
+        "name": "",
+        "label": null
+      },
+      {
+        "id": "F_2",
+        "from": "conta",
+        "to": "cadastro",
+        "points": [
+          [
+            392,
+            340
+          ],
+          [
+            485,
+            340
+          ]
+        ],
+        "name": "Não",
+        "label": {
+          "x": 414,
+          "y": 302,
+          "w": 55,
+          "h": 25
+        }
+      },
+      {
+        "id": "F_3",
+        "from": "cadastro",
+        "to": "login",
+        "points": [
+          [
+            705,
+            340
+          ],
+          [
+            785,
+            340
+          ]
+        ],
+        "name": "",
+        "label": null
+      },
+      {
+        "id": "F_4",
+        "from": "conta",
+        "to": "login",
+        "points": [
+          [
+            360,
+            308
+          ],
+          [
+            360,
+            250
+          ],
+          [
+            895,
+            250
+          ],
+          [
+            895,
+            290
+          ]
+        ],
+        "name": "Sim",
+        "label": {
+          "x": 415,
+          "y": 220,
+          "w": 55,
+          "h": 25
+        }
+      },
+      {
+        "id": "F_5",
+        "from": "login",
+        "to": "autenticar",
+        "points": [
+          [
+            895,
+            390
+          ],
+          [
+            895,
+            590
+          ]
+        ],
+        "name": "",
+        "label": null
+      },
+      {
+        "id": "F_6",
+        "from": "autenticar",
+        "to": "valido",
+        "points": [
+          [
+            1005,
+            640
+          ],
+          [
+            1083,
+            640
+          ]
+        ],
+        "name": "",
+        "label": null
+      },
+      {
+        "id": "F_7",
+        "from": "valido",
+        "to": "negado",
+        "points": [
+          [
+            1115,
+            672
+          ],
+          [
+            1115,
+            763
+          ]
+        ],
+        "name": "Não",
+        "label": {
+          "x": 1130,
+          "y": 711,
+          "w": 55,
+          "h": 25
+        }
+      },
+      {
+        "id": "F_8",
+        "from": "valido",
+        "to": "temporaria",
+        "points": [
+          [
+            1147,
+            640
+          ],
+          [
+            1298,
+            640
+          ]
+        ],
+        "name": "Sim",
+        "label": {
+          "x": 1195,
+          "y": 606,
+          "w": 55,
+          "h": 25
+        }
+      },
+      {
+        "id": "F_9",
+        "from": "temporaria",
+        "to": "trocar",
+        "points": [
+          [
+            1330,
+            608
+          ],
+          [
+            1330,
+            465
+          ],
+          [
+            1422,
+            465
+          ],
+          [
+            1422,
+            390
+          ]
+        ],
+        "name": "Sim",
+        "label": {
+          "x": 1345,
+          "y": 475,
+          "w": 55,
+          "h": 25
+        }
+      },
+      {
+        "id": "F_10",
+        "from": "temporaria",
+        "to": "liberar",
+        "points": [
+          [
+            1362,
+            640
+          ],
+          [
+            1590,
+            640
+          ]
+        ],
+        "name": "Não",
+        "label": {
+          "x": 1460,
+          "y": 603,
+          "w": 55,
+          "h": 25
+        }
+      },
+      {
+        "id": "F_11",
+        "from": "trocar",
+        "to": "liberar",
+        "points": [
+          [
+            1545,
+            340
+          ],
+          [
+            1705,
+            340
+          ],
+          [
+            1705,
+            590
+          ]
+        ],
+        "name": "",
+        "label": null
+      },
+      {
+        "id": "F_12",
+        "from": "liberar",
+        "to": "fim",
+        "points": [
+          [
+            1705,
+            690
+          ],
+          [
+            1705,
+            763
+          ]
+        ],
+        "name": "",
+        "label": null
+      }
+    ]
+  },
+  {
+    "slug": "03-reservas-e-emprestimos",
+    "title": "Reservas, empréstimos e devoluções",
+    "subtitle": "Uma cópia disponível percorre a circulação com rastreabilidade.",
+    "notes": [
+      "Limite: 10 exemplares entre reservas pendentes e empréstimos abertos • retirada: até reserva + 7 dias.",
+      "Regra atual: devolução = reserva + 30 dias. Na devolução: Disponível ou Danificado, conforme a conferência."
+    ],
+    "pools": [
+      {
+        "id": "C",
+        "name": "Circulação do acervo",
+        "x": 56,
+        "y": 210,
+        "w": 1808,
+        "h": 650,
+        "lanes": [
+          {
+            "id": "pessoa",
+            "name": "Pessoa",
+            "x": 96,
+            "y": 210,
+            "w": 1768,
+            "h": 180
+          },
+          {
+            "id": "api",
+            "name": "Sistema / API",
+            "x": 96,
+            "y": 390,
+            "w": 1768,
+            "h": 270
+          },
+          {
+            "id": "equipe",
+            "name": "Equipe de gestão",
+            "x": 96,
+            "y": 660,
+            "w": 1768,
+            "h": 200
+          }
+        ]
+      }
+    ],
+    "nodes": [
+      {
+        "id": "inicio",
+        "type": "startEvent",
+        "name": "Vínculo pessoal\nativo",
+        "x": 218,
+        "y": 278,
+        "w": 44,
+        "h": 44,
+        "lane": "pessoa",
+        "tone": "teal",
+        "label": {
+          "x": 140,
+          "y": 337,
+          "w": 200,
+          "h": 64
+        },
+        "process": 0
+      },
+      {
+        "id": "consultar",
+        "type": "task",
+        "name": "Consultar\na Biblioteca",
+        "x": 340,
+        "y": 250,
+        "w": 220,
+        "h": 100,
+        "lane": "pessoa",
+        "tone": "teal",
+        "label": null,
+        "process": 0
+      },
+      {
+        "id": "solicitar",
+        "type": "task",
+        "name": "Selecionar cópia\ne solicitar reserva",
+        "x": 650,
+        "y": 250,
+        "w": 230,
+        "h": 100,
+        "lane": "pessoa",
+        "tone": "teal",
+        "label": null,
+        "process": 0
+      },
+      {
+        "id": "validar",
+        "type": "task",
+        "name": "Validar Centro,\nlimite e cópia",
+        "x": 650,
+        "y": 460,
+        "w": 245,
+        "h": 110,
+        "lane": "api",
+        "tone": "blue",
+        "label": null,
+        "process": 0
+      },
+      {
+        "id": "elegivel",
+        "type": "exclusiveGateway",
+        "name": "Reserva\npermitida?",
+        "x": 963,
+        "y": 483,
+        "w": 64,
+        "h": 64,
+        "lane": "api",
+        "tone": "amber",
+        "label": {
+          "x": 885,
+          "y": 400,
+          "w": 220,
+          "h": 60
+        },
+        "process": 0
+      },
+      {
+        "id": "reservar",
+        "type": "subProcess",
+        "name": "Reservar cópia e\naguardar desfecho",
+        "x": 1110,
+        "y": 460,
+        "w": 250,
+        "h": 110,
+        "lane": "api",
+        "tone": "purple",
+        "label": null,
+        "process": 0
+      },
+      {
+        "id": "desfecho",
+        "type": "exclusiveGateway",
+        "name": "Desfecho da\nreserva",
+        "x": 1433,
+        "y": 483,
+        "w": 64,
+        "h": 64,
+        "lane": "api",
+        "tone": "amber",
+        "label": {
+          "x": 1370,
+          "y": 400,
+          "w": 190,
+          "h": 60
+        },
+        "process": 0
+      },
+      {
+        "id": "cancelar",
+        "type": "task",
+        "name": "Cancelar / expirar\ne liberar a cópia",
+        "x": 1590,
+        "y": 460,
+        "w": 220,
+        "h": 90,
+        "lane": "api",
+        "tone": "pink",
+        "label": null,
+        "process": 0
+      },
+      {
+        "id": "recusada",
+        "type": "endEvent",
+        "name": "Reserva recusada",
+        "x": 973,
+        "y": 568,
+        "w": 44,
+        "h": 44,
+        "lane": "api",
+        "tone": "pink",
+        "label": {
+          "x": 895,
+          "y": 627,
+          "w": 200,
+          "h": 64
+        },
+        "process": 0
+      },
+      {
+        "id": "liberada",
+        "type": "endEvent",
+        "name": "Cópia liberada",
+        "x": 1678,
+        "y": 578,
+        "w": 44,
+        "h": 44,
+        "lane": "api",
+        "tone": "teal",
+        "label": {
+          "x": 1600,
+          "y": 637,
+          "w": 200,
+          "h": 64
+        },
+        "process": 0
+      },
+      {
+        "id": "retirar",
+        "type": "subProcess",
+        "name": "Confirmar retirada\ne iniciar empréstimo",
+        "x": 1290,
+        "y": 700,
+        "w": 250,
+        "h": 100,
+        "lane": "equipe",
+        "tone": "purple",
+        "label": null,
+        "process": 0
+      },
+      {
+        "id": "devolver",
+        "type": "subProcess",
+        "name": "Gerir empréstimo\ne devolução",
+        "x": 1610,
+        "y": 700,
+        "w": 220,
+        "h": 100,
+        "lane": "equipe",
+        "tone": "teal",
+        "label": null,
+        "process": 0
+      },
+      {
+        "id": "fim",
+        "type": "endEvent",
+        "name": "Circulação\nconcluída",
+        "x": 1098,
+        "y": 728,
+        "w": 44,
+        "h": 44,
+        "lane": "equipe",
+        "tone": "teal",
+        "label": {
+          "x": 1020,
+          "y": 787,
+          "w": 200,
+          "h": 64
+        },
+        "process": 0
+      }
+    ],
+    "edges": [
+      {
+        "id": "F_1",
+        "from": "inicio",
+        "to": "consultar",
+        "points": [
+          [
+            262,
+            300
+          ],
+          [
+            340,
+            300
+          ]
+        ],
+        "name": "",
+        "label": null
+      },
+      {
+        "id": "F_2",
+        "from": "consultar",
+        "to": "solicitar",
+        "points": [
+          [
+            560,
+            300
+          ],
+          [
+            650,
+            300
+          ]
+        ],
+        "name": "",
+        "label": null
+      },
+      {
+        "id": "F_3",
+        "from": "solicitar",
+        "to": "validar",
+        "points": [
+          [
+            765,
+            350
+          ],
+          [
+            765,
+            460
+          ]
+        ],
+        "name": "",
+        "label": null
+      },
+      {
+        "id": "F_4",
+        "from": "validar",
+        "to": "elegivel",
+        "points": [
+          [
+            895,
+            515
+          ],
+          [
+            963,
+            515
+          ]
+        ],
+        "name": "",
+        "label": null
+      },
+      {
+        "id": "F_5",
+        "from": "elegivel",
+        "to": "recusada",
+        "points": [
+          [
+            995,
+            547
+          ],
+          [
+            995,
+            568
+          ]
+        ],
+        "name": "Não",
+        "label": {
+          "x": 1009,
+          "y": 552,
+          "w": 55,
+          "h": 25
+        }
+      },
+      {
+        "id": "F_6",
+        "from": "elegivel",
+        "to": "reservar",
+        "points": [
+          [
+            1027,
+            515
+          ],
+          [
+            1110,
+            515
+          ]
+        ],
+        "name": "Sim",
+        "label": {
+          "x": 1045,
+          "y": 478,
+          "w": 55,
+          "h": 25
+        }
+      },
+      {
+        "id": "F_7",
+        "from": "reservar",
+        "to": "desfecho",
+        "points": [
+          [
+            1360,
+            515
+          ],
+          [
+            1433,
+            515
+          ]
+        ],
+        "name": "",
+        "label": null
+      },
+      {
+        "id": "F_8",
+        "from": "desfecho",
+        "to": "cancelar",
+        "points": [
+          [
+            1497,
+            515
+          ],
+          [
+            1590,
+            515
+          ]
+        ],
+        "name": "Cancelada\nou vencida",
+        "label": {
+          "x": 1488,
+          "y": 561,
+          "w": 130,
+          "h": 55
+        }
+      },
+      {
+        "id": "F_9",
+        "from": "cancelar",
+        "to": "liberada",
+        "points": [
+          [
+            1700,
+            550
+          ],
+          [
+            1700,
+            578
+          ]
+        ],
+        "name": "",
+        "label": null
+      },
+      {
+        "id": "F_10",
+        "from": "desfecho",
+        "to": "retirar",
+        "points": [
+          [
+            1465,
+            547
+          ],
+          [
+            1465,
+            650
+          ],
+          [
+            1415,
+            650
+          ],
+          [
+            1415,
+            700
+          ]
+        ],
+        "name": "Retirada no prazo",
+        "label": {
+          "x": 1220,
+          "y": 617,
+          "w": 210,
+          "h": 25
+        }
+      },
+      {
+        "id": "F_11",
+        "from": "retirar",
+        "to": "devolver",
+        "points": [
+          [
+            1540,
+            750
+          ],
+          [
+            1610,
+            750
+          ]
+        ],
+        "name": "",
+        "label": null
+      },
+      {
+        "id": "F_12",
+        "from": "devolver",
+        "to": "fim",
+        "points": [
+          [
+            1720,
+            800
+          ],
+          [
+            1720,
+            835
+          ],
+          [
+            1230,
+            835
+          ],
+          [
+            1230,
+            750
+          ],
+          [
+            1142,
+            750
+          ]
+        ],
+        "name": "",
+        "label": null
+      }
+    ]
+  },
+  {
+    "slug": "04-livro-vivo",
+    "title": "Livro Vivo: doação e retorno",
+    "subtitle": "Dois processos relacionados pelo exemplar e pelo histórico da transferência.",
+    "notes": [
+      "Somente administrador e coordenador • cada transferência reúne exemplares de um único Centro.",
+      "Modalidade única: Doação • retorno é eventual e pode ser parcial • o histórico de saída é preservado."
+    ],
+    "pools": [
+      {
+        "id": "D",
+        "name": "Registrar doação",
+        "x": 56,
+        "y": 210,
+        "w": 1808,
+        "h": 300,
+        "lanes": []
+      },
+      {
+        "id": "R",
+        "name": "Registrar retorno eventual",
+        "x": 56,
+        "y": 590,
+        "w": 1808,
+        "h": 270,
+        "lanes": []
+      }
+    ],
+    "nodes": [
+      {
+        "id": "doar",
+        "type": "startEvent",
+        "name": "Iniciar doação",
+        "x": 198,
+        "y": 323,
+        "w": 44,
+        "h": 44,
+        "lane": null,
+        "tone": "teal",
+        "label": {
+          "x": 120,
+          "y": 382,
+          "w": 200,
+          "h": 64
+        },
+        "process": 0
+      },
+      {
+        "id": "selecionar",
+        "type": "task",
+        "name": "Selecionar cópias\ne informar localidade",
+        "x": 320,
+        "y": 290,
+        "w": 255,
+        "h": 110,
+        "lane": null,
+        "tone": "teal",
+        "label": null,
+        "process": 0
+      },
+      {
+        "id": "conferir",
+        "type": "task",
+        "name": "Confirmar autorização\ne validar disponibilidade",
+        "x": 650,
+        "y": 290,
+        "w": 275,
+        "h": 110,
+        "lane": null,
+        "tone": "purple",
+        "label": null,
+        "process": 0
+      },
+      {
+        "id": "permitida",
+        "type": "exclusiveGateway",
+        "name": "Doação válida?",
+        "x": 993,
+        "y": 313,
+        "w": 64,
+        "h": 64,
+        "lane": null,
+        "tone": "amber",
+        "label": {
+          "x": 925,
+          "y": 239,
+          "w": 200,
+          "h": 35
+        },
+        "process": 0
+      },
+      {
+        "id": "transferir",
+        "type": "task",
+        "name": "Registrar transferência\ne baixa automática",
+        "x": 1160,
+        "y": 290,
+        "w": 265,
+        "h": 110,
+        "lane": null,
+        "tone": "pink",
+        "label": null,
+        "process": 0
+      },
+      {
+        "id": "historico",
+        "type": "task",
+        "name": "Atualizar histórico\ne quantidade doada",
+        "x": 1490,
+        "y": 290,
+        "w": 255,
+        "h": 110,
+        "lane": null,
+        "tone": "purple",
+        "label": null,
+        "process": 0
+      },
+      {
+        "id": "fimdoar",
+        "type": "endEvent",
+        "name": "Doação\nregistrada",
+        "x": 1788,
+        "y": 323,
+        "w": 44,
+        "h": 44,
+        "lane": null,
+        "tone": "teal",
+        "label": {
+          "x": 1710,
+          "y": 382,
+          "w": 200,
+          "h": 64
+        },
+        "process": 0
+      },
+      {
+        "id": "falha",
+        "type": "endEvent",
+        "name": "Sem transferência",
+        "x": 1003,
+        "y": 418,
+        "w": 44,
+        "h": 44,
+        "lane": null,
+        "tone": "pink",
+        "label": {
+          "x": 925,
+          "y": 477,
+          "w": 200,
+          "h": 64
+        },
+        "process": 0
+      },
+      {
+        "id": "retorno",
+        "type": "startEvent",
+        "name": "Cópia recebida\nposteriormente",
+        "x": 198,
+        "y": 693,
+        "w": 44,
+        "h": 44,
+        "lane": null,
+        "tone": "teal",
+        "label": {
+          "x": 120,
+          "y": 752,
+          "w": 200,
+          "h": 64
+        },
+        "process": 1
+      },
+      {
+        "id": "receber",
+        "type": "task",
+        "name": "Conferir a cópia\nrecebida",
+        "x": 320,
+        "y": 660,
+        "w": 255,
+        "h": 110,
+        "lane": null,
+        "tone": "teal",
+        "label": null,
+        "process": 1
+      },
+      {
+        "id": "identificar",
+        "type": "task",
+        "name": "Localizar doação\ne selecionar exemplar",
+        "x": 650,
+        "y": 660,
+        "w": 275,
+        "h": 110,
+        "lane": null,
+        "tone": "purple",
+        "label": null,
+        "process": 1
+      },
+      {
+        "id": "registrar",
+        "type": "task",
+        "name": "Registrar retorno\ne responsável",
+        "x": 1080,
+        "y": 660,
+        "w": 280,
+        "h": 110,
+        "lane": null,
+        "tone": "purple",
+        "label": null,
+        "process": 1
+      },
+      {
+        "id": "disponivel",
+        "type": "task",
+        "name": "Disponibilizar cópia\nno acervo novamente",
+        "x": 1470,
+        "y": 660,
+        "w": 275,
+        "h": 110,
+        "lane": null,
+        "tone": "teal",
+        "label": null,
+        "process": 1
+      },
+      {
+        "id": "fimretorno",
+        "type": "endEvent",
+        "name": "Retorno\nregistrado",
+        "x": 1788,
+        "y": 693,
+        "w": 44,
+        "h": 44,
+        "lane": null,
+        "tone": "teal",
+        "label": {
+          "x": 1710,
+          "y": 752,
+          "w": 200,
+          "h": 64
+        },
+        "process": 1
+      }
+    ],
+    "edges": [
+      {
+        "id": "F_1",
+        "from": "doar",
+        "to": "selecionar",
+        "points": [
+          [
+            242,
+            345
+          ],
+          [
+            320,
+            345
+          ]
+        ],
+        "name": "",
+        "label": null
+      },
+      {
+        "id": "F_2",
+        "from": "selecionar",
+        "to": "conferir",
+        "points": [
+          [
+            575,
+            345
+          ],
+          [
+            650,
+            345
+          ]
+        ],
+        "name": "",
+        "label": null
+      },
+      {
+        "id": "F_3",
+        "from": "conferir",
+        "to": "permitida",
+        "points": [
+          [
+            925,
+            345
+          ],
+          [
+            993,
+            345
+          ]
+        ],
+        "name": "",
+        "label": null
+      },
+      {
+        "id": "F_4",
+        "from": "permitida",
+        "to": "transferir",
+        "points": [
+          [
+            1057,
+            345
+          ],
+          [
+            1160,
+            345
+          ]
+        ],
+        "name": "Sim",
+        "label": {
+          "x": 1080,
+          "y": 309,
+          "w": 55,
+          "h": 25
+        }
+      },
+      {
+        "id": "F_5",
+        "from": "permitida",
+        "to": "falha",
+        "points": [
+          [
+            1025,
+            377
+          ],
+          [
+            1025,
+            418
+          ]
+        ],
+        "name": "Não",
+        "label": {
+          "x": 1040,
+          "y": 386,
+          "w": 55,
+          "h": 25
+        }
+      },
+      {
+        "id": "F_6",
+        "from": "transferir",
+        "to": "historico",
+        "points": [
+          [
+            1425,
+            345
+          ],
+          [
+            1490,
+            345
+          ]
+        ],
+        "name": "",
+        "label": null
+      },
+      {
+        "id": "F_7",
+        "from": "historico",
+        "to": "fimdoar",
+        "points": [
+          [
+            1745,
+            345
+          ],
+          [
+            1788,
+            345
+          ]
+        ],
+        "name": "",
+        "label": null
+      },
+      {
+        "id": "F_8",
+        "from": "retorno",
+        "to": "receber",
+        "points": [
+          [
+            242,
+            715
+          ],
+          [
+            320,
+            715
+          ]
+        ],
+        "name": "",
+        "label": null
+      },
+      {
+        "id": "F_9",
+        "from": "receber",
+        "to": "identificar",
+        "points": [
+          [
+            575,
+            715
+          ],
+          [
+            650,
+            715
+          ]
+        ],
+        "name": "",
+        "label": null
+      },
+      {
+        "id": "F_10",
+        "from": "identificar",
+        "to": "registrar",
+        "points": [
+          [
+            925,
+            715
+          ],
+          [
+            1080,
+            715
+          ]
+        ],
+        "name": "",
+        "label": null
+      },
+      {
+        "id": "F_11",
+        "from": "registrar",
+        "to": "disponivel",
+        "points": [
+          [
+            1360,
+            715
+          ],
+          [
+            1470,
+            715
+          ]
+        ],
+        "name": "",
+        "label": null
+      },
+      {
+        "id": "F_12",
+        "from": "disponivel",
+        "to": "fimretorno",
+        "points": [
+          [
+            1745,
+            715
+          ],
+          [
+            1788,
+            715
+          ]
+        ],
+        "name": "",
+        "label": null
+      }
+    ]
+  },
+  {
+    "slug": "05-recuperacao-de-acesso",
+    "title": "Recuperação assistida de acesso",
+    "subtitle": "A equipe confirma a identidade antes de redefinir qualquer senha.",
+    "notes": [
+      "Sem envio automático de e-mail. Pedido público recebe orientação genérica; só contas elegíveis entram na fila.",
+      "Administrador atende todos os Centros. Coordenador atende seu Centro, sem redefinir contas de administrador."
+    ],
+    "pools": [
+      {
+        "id": "S",
+        "name": "Recuperação de senha",
+        "x": 56,
+        "y": 210,
+        "w": 1808,
+        "h": 650,
+        "lanes": [
+          {
+            "id": "pessoa",
+            "name": "Pessoa",
+            "x": 96,
+            "y": 210,
+            "w": 1768,
+            "h": 220
+          },
+          {
+            "id": "equipe",
+            "name": "Responsável",
+            "x": 96,
+            "y": 430,
+            "w": 1768,
+            "h": 220
+          },
+          {
+            "id": "api",
+            "name": "Sistema / API",
+            "x": 96,
+            "y": 650,
+            "w": 1768,
+            "h": 210
+          }
+        ]
+      }
+    ],
+    "nodes": [
+      {
+        "id": "inicio",
+        "type": "startEvent",
+        "name": "Esqueceu a senha",
+        "x": 218,
+        "y": 298,
+        "w": 44,
+        "h": 44,
+        "lane": "pessoa",
+        "tone": "teal",
+        "label": {
+          "x": 140,
+          "y": 357,
+          "w": 200,
+          "h": 64
+        },
+        "process": 0
+      },
+      {
+        "id": "solicitar",
+        "type": "task",
+        "name": "Solicitar recuperação\ninformando e-mail",
+        "x": 340,
+        "y": 270,
+        "w": 255,
+        "h": 100,
+        "lane": "pessoa",
+        "tone": "teal",
+        "label": null,
+        "process": 0
+      },
+      {
+        "id": "registrar",
+        "type": "task",
+        "name": "Registrar pedido\ne orientar a pessoa",
+        "x": 650,
+        "y": 700,
+        "w": 280,
+        "h": 100,
+        "lane": "api",
+        "tone": "purple",
+        "label": null,
+        "process": 0
+      },
+      {
+        "id": "identidade",
+        "type": "task",
+        "name": "Consultar fila e\nconfirmar identidade",
+        "x": 965,
+        "y": 470,
+        "w": 250,
+        "h": 100,
+        "lane": "equipe",
+        "tone": "purple",
+        "label": null,
+        "process": 0
+      },
+      {
+        "id": "confirmada",
+        "type": "exclusiveGateway",
+        "name": "Identidade\nconfirmada?",
+        "x": 1288,
+        "y": 488,
+        "w": 64,
+        "h": 64,
+        "lane": "equipe",
+        "tone": "amber",
+        "label": {
+          "x": 1208,
+          "y": 435,
+          "w": 224,
+          "h": 60
+        },
+        "process": 0
+      },
+      {
+        "id": "senha",
+        "type": "task",
+        "name": "Definir e entregar\nsenha temporária",
+        "x": 1470,
+        "y": 470,
+        "w": 275,
+        "h": 100,
+        "lane": "equipe",
+        "tone": "purple",
+        "label": null,
+        "process": 0
+      },
+      {
+        "id": "revogar",
+        "type": "task",
+        "name": "Revogar sessões e\nexigir troca da senha",
+        "x": 1470,
+        "y": 700,
+        "w": 275,
+        "h": 100,
+        "lane": "api",
+        "tone": "blue",
+        "label": null,
+        "process": 0
+      },
+      {
+        "id": "trocar",
+        "type": "task",
+        "name": "Entrar e trocar\na senha temporária",
+        "x": 1470,
+        "y": 270,
+        "w": 275,
+        "h": 100,
+        "lane": "pessoa",
+        "tone": "teal",
+        "label": null,
+        "process": 0
+      },
+      {
+        "id": "recusa",
+        "type": "endEvent",
+        "name": "Não redefinir",
+        "x": 1298,
+        "y": 568,
+        "w": 44,
+        "h": 44,
+        "lane": "equipe",
+        "tone": "pink",
+        "label": {
+          "x": 1220,
+          "y": 627,
+          "w": 200,
+          "h": 64
+        },
+        "process": 0
+      },
+      {
+        "id": "fim",
+        "type": "endEvent",
+        "name": "Acesso\nrecuperado",
+        "x": 1788,
+        "y": 298,
+        "w": 44,
+        "h": 44,
+        "lane": "pessoa",
+        "tone": "teal",
+        "label": {
+          "x": 1710,
+          "y": 357,
+          "w": 200,
+          "h": 64
+        },
+        "process": 0
+      }
+    ],
+    "edges": [
+      {
+        "id": "F_1",
+        "from": "inicio",
+        "to": "solicitar",
+        "points": [
+          [
+            262,
+            320
+          ],
+          [
+            340,
+            320
+          ]
+        ],
+        "name": "",
+        "label": null
+      },
+      {
+        "id": "F_2",
+        "from": "solicitar",
+        "to": "registrar",
+        "points": [
+          [
+            595,
+            320
+          ],
+          [
+            790,
+            320
+          ],
+          [
+            790,
+            700
+          ]
+        ],
+        "name": "",
+        "label": null
+      },
+      {
+        "id": "F_3",
+        "from": "registrar",
+        "to": "identidade",
+        "points": [
+          [
+            930,
+            750
+          ],
+          [
+            1090,
+            750
+          ],
+          [
+            1090,
+            570
+          ]
+        ],
+        "name": "",
+        "label": null
+      },
+      {
+        "id": "F_4",
+        "from": "identidade",
+        "to": "confirmada",
+        "points": [
+          [
+            1215,
+            520
+          ],
+          [
+            1288,
+            520
+          ]
+        ],
+        "name": "",
+        "label": null
+      },
+      {
+        "id": "F_5",
+        "from": "confirmada",
+        "to": "recusa",
+        "points": [
+          [
+            1320,
+            552
+          ],
+          [
+            1320,
+            568
+          ]
+        ],
+        "name": "Não",
+        "label": {
+          "x": 1338,
+          "y": 549,
+          "w": 55,
+          "h": 25
+        }
+      },
+      {
+        "id": "F_6",
+        "from": "confirmada",
+        "to": "senha",
+        "points": [
+          [
+            1352,
+            520
+          ],
+          [
+            1470,
+            520
+          ]
+        ],
+        "name": "Sim",
+        "label": {
+          "x": 1390,
+          "y": 484,
+          "w": 55,
+          "h": 25
+        }
+      },
+      {
+        "id": "F_7",
+        "from": "senha",
+        "to": "revogar",
+        "points": [
+          [
+            1607,
+            570
+          ],
+          [
+            1607,
+            700
+          ]
+        ],
+        "name": "",
+        "label": null
+      },
+      {
+        "id": "F_8",
+        "from": "revogar",
+        "to": "trocar",
+        "points": [
+          [
+            1745,
+            750
+          ],
+          [
+            1780,
+            750
+          ],
+          [
+            1780,
+            415
+          ],
+          [
+            1607,
+            415
+          ],
+          [
+            1607,
+            370
+          ]
+        ],
+        "name": "",
+        "label": null
+      },
+      {
+        "id": "F_9",
+        "from": "trocar",
+        "to": "fim",
+        "points": [
+          [
+            1745,
+            320
+          ],
+          [
+            1788,
+            320
+          ]
+        ],
+        "name": "",
+        "label": null
+      }
+    ]
+  }
+]
