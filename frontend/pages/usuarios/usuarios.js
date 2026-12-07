@@ -3,6 +3,14 @@ const form = el('formUsuario');
 let editando = null;
 let operando = false;
 let usuarioAtual = null;
+function atualizarOpcoesPerfil() {
+    if (usuarioAtual?.perfil !== 'coordenador') return;
+    const perfis = ['coordenador','professor','funcionario'];
+    // Leitor é permitido aqui somente para editar uma conta existente.
+    if (editando?.perfil === 'leitor') perfis.push('leitor');
+    el('perfilUsuario').replaceChildren(...perfis.map(p => new Option(
+        ({coordenador:'Coordenador',professor:'Educador',funcionario:'Outro',leitor:'Leitor'})[p], p)));
+}
 async function api(caminho, dados, metodo = dados ? 'POST' : 'GET') {
     const resposta = await fetch(`/api${caminho}`, { method: metodo,
         headers: dados ? { 'Content-Type': 'application/json' } : {},
@@ -43,10 +51,7 @@ async function carregar() {
         situacao.textContent = usuario.ativo ? 'Ativo' : usuario.bloqueadoLoginEm ? 'Bloqueado (5 tentativas)' : 'Inativo';
         linha.insertCell().append(situacao);
         const acoes = linha.insertCell();
-        const apenasReativacao = usuarioAtual?.perfil === 'coordenador' && usuario.perfil === 'leitor';
-        const botoes = apenasReativacao
-            ? (usuario.ativo ? [] : [['Ativar','btn-success',()=>alterarSituacao(usuario)]])
-            : [
+        const botoes = [
             ['Editar','btn-primary',()=>editar(usuario)],
             ['Redefinir senha','btn-warning',()=>abrirSenha(usuario)],
             [usuario.ativo?'Inativar':'Ativar',usuario.ativo?'btn-outline-danger':'btn-success',()=>alterarSituacao(usuario)]
@@ -58,7 +63,7 @@ async function carregar() {
             botao.addEventListener('click',acao);acoes.append(botao);
         }
     }
-    el('limiteAdministradores').textContent = usuarioAtual?.perfil === 'coordenador' ? 'Contas do seu Centro. Você pode gerenciar a equipe e reativar o acesso de leitores. Cinco senhas incorretas consecutivas bloqueiam a conta até a reativação.' : `${usuarios.filter(u => u.perfil === 'admin').length} conta(s) de administrador. Sem limite de contas. Cinco senhas incorretas consecutivas bloqueiam a conta até a reativação.`;
+    el('limiteAdministradores').textContent = usuarioAtual?.perfil === 'coordenador' ? 'Contas do seu Centro. Você pode editar, ativar/inativar e redefinir senhas da equipe e dos leitores deste Centro. Cinco senhas incorretas consecutivas bloqueiam a conta até a reativação.' : `${usuarios.filter(u => u.perfil === 'admin').length} conta(s) de administrador. Sem limite de contas. Cinco senhas incorretas consecutivas bloqueiam a conta até a reativação.`;
     leitores = await api('/leitores');
     el('leitorUsuario').replaceChildren(new Option('Selecione um leitor sem acesso', ''));
     leitores.filter(l => !l.temAcesso && l.status === 'Ativo' && l.email).forEach(l => el('leitorUsuario').add(new Option(`${l.nome} · ${l.centro}`,l.id)));
@@ -91,9 +96,7 @@ form.addEventListener('submit', async evento => {
 async function iniciar() {
     try {
         usuarioAtual = await api('/auth/me');
-        if (usuarioAtual.perfil === 'coordenador') {
-            el('perfilUsuario').replaceChildren(...['coordenador','professor','funcionario'].map(p => new Option(({coordenador:'Coordenador',professor:'Educador',funcionario:'Outro'})[p],p)));
-        }
+        atualizarOpcoesPerfil();
         for (const c of await api('/centros')) el('centroUsuario').add(new Option(c.nome,c.id));
         await carregar(); atualizarPerfil(); el('salvarUsuario').disabled = false;
         await carregarRecuperacoes();
@@ -102,14 +105,14 @@ async function iniciar() {
 iniciar();
 
 function limparEdicao() {
-    editando=null;form.reset();el('perfilUsuario').disabled=false;
+    editando=null;form.reset();atualizarOpcoesPerfil();el('perfilUsuario').disabled=false;
     el('grupoSenhaUsuario').hidden=false;el('senhaUsuario').disabled=false;el('senhaUsuario').required=true;
     el('tituloFormUsuario').textContent='Cadastrar usuário';el('salvarUsuario').textContent='Cadastrar usuário';
     el('cancelarEdicaoUsuario').hidden=true;el('avisoEdicaoUsuario').hidden=true;atualizarPerfil();
 }
 function editar(usuario) {
     if (operando) return;
-    form.reset();editando=usuario;
+    form.reset();editando=usuario;atualizarOpcoesPerfil();
     el('nomeUsuario').value=usuario.nome;el('emailUsuario').value=usuario.email;
     el('perfilUsuario').value=usuario.perfil;el('perfilUsuario').disabled=true;
     el('centroUsuario').value=usuario.centroId || '';

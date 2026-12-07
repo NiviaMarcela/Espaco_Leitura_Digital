@@ -107,9 +107,9 @@ Testes: o fluxo de professor é exercitado nos três Centros, incluindo login, t
 
 ## Gestão de contas: edição, situação e senha (08/11/2026)
 
-A tabela de **Usuários** oferece **Editar**, **Inativar/Ativar** e **Redefinir senha**, para administradores e, no caso da equipe do próprio Centro, coordenadores.
+A tabela de **Usuários** oferece **Editar**, **Inativar/Ativar** e **Redefinir senha**, para administradores e, no caso da equipe e dos leitores do próprio Centro, coordenadores.
 
-Atualização de 06/12/2026: cinco senhas incorretas consecutivas bloqueiam a conta. **Ativar** zera a contagem. O coordenador também visualiza e reativa contas de leitores do próprio Centro em Usuários, sem receber as demais ações sobre essas contas. A regra automática vale inclusive para administradores; veja [bloqueio, reativação e recuperação de emergência](BLOQUEIO-LOGIN.md).
+Atualização de 06/12/2026: cinco senhas incorretas consecutivas bloqueiam a conta. **Ativar** zera a contagem. Correção de 07/12/2026: o coordenador também pode editar, ativar/inativar e redefinir a senha das contas de leitores do próprio Centro em Usuários. Não pode trocar o perfil, o vínculo pessoal ou o Centro do leitor, nem gerenciar administradores ou contas de outros Centros. A regra automática de bloqueio vale inclusive para administradores; veja [bloqueio, reativação e recuperação de emergência](BLOQUEIO-LOGIN.md).
 
 - **Editar:** altera nome, e-mail e Centro (para contas com Centro). Mantém o perfil, o vínculo pessoal e o histórico. Nome e e-mail são sincronizados com o leitor vinculado; mudar o Centro também atualiza esse cadastro e exige encerrar reservas pendentes e empréstimos abertos. O administrador continua com acesso aos três Centros.
 - **Inativar:** impede novos logins e encerra sessões abertas, sem excluir reservas, empréstimos ou leitores. **Ativar** permite entrar novamente, sem restaurar sessões antigas, e zera tentativas incorretas. Na inativação manual, não é permitido inativar a própria conta nem deixar o sistema sem administrador ativo. Não há limite de contas de administrador.

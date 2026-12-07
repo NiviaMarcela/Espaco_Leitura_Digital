@@ -179,6 +179,8 @@ O histórico destaca localidade, quantidade enviada, quantidade retornada e sald
 
 Usuários reúne criação de contas, edição, situação ativa/inativa, redefinição de senha e atendimento da fila de recuperação, respeitando o perfil e o Centro.
 
+Correção de 07/12/2026: o coordenador pode editar, ativar/inativar e redefinir a senha de leitores do próprio Centro nessa página, além das contas da equipe. A edição sincroniza nome e e-mail com o cadastro do leitor e preserva o perfil, o vínculo e o Centro. Contas de administradores e de outros Centros continuam fora de seu alcance.
+
 Atualização de 06/12/2026: na quinta senha incorreta consecutiva, a conta fica inativa e as sessões são encerradas. O contador é persistido no banco. A gestão usa **Ativar** para zerar a contagem e liberar o acesso; coordenadores podem reativar equipe e leitores do próprio Centro, sem acesso a administradores. Veja [Bloqueio de login](backend/BLOQUEIO-LOGIN.md).
 
 Relatórios consulta os empréstimos, filtra pessoa/período/situação e destaca “Em aberto”, “Devolvido” e “Inadimplente”. Neste contexto, “Inadimplente” é o rótulo visual de empréstimo atrasado, sem significar dívida financeira calculada.

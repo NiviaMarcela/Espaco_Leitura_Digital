@@ -82,13 +82,48 @@ test('PostgreSQL: cinco falhas bloqueiam a conta e somente a gestão autorizada 
                 assert.equal((await login(alvo.email, 'Redefinida123')).status, 200);
                 assert.equal((await login(alvo.email)).status, 401);
                 assert.equal((await estado(id)).tentativas_login, 1);
-                if (perfil === 'leitor') {
-                    assert.equal((await api(`/usuarios/${id}/status`, coord, { ativo: false }, 'PATCH')).status, 404);
-                    assert.equal((await api(`/usuarios/${id}/senha`, coord, { senha: 'Negada123' })).status, 404);
-                    assert.equal((await api(`/usuarios/${id}`, coord, { nome: 'Negado', email: alvo.email, centroId: 1 }, 'PUT')).status, 404);
-                }
             });
         }
+        await t.test('coordenadores gerenciam leitores dos três Centros sem acessar outro Centro ou administradores', async () => {
+            const coordenadores = [coord, outroCoord, await conta('coordenador', 3)];
+            const leitores = await Promise.all([1, 2, 3].map(centroId => conta('leitor', centroId)));
+            for (let i = 0; i < 3; i++) {
+                const gestor = coordenadores[i], alvo = leitores[i], id = alvo.usuario.id, centroId = i + 1;
+                const dados = { nome: `Leitor editado ${centroId}`, email: `editado${centroId}@teste.invalid`, centroId };
+                // IDs e Centro enviados manualmente não ampliam as permissões.
+                for (const negado of [leitores[(i + 1) % 3].usuario.id, admin.usuario.id]) {
+                    assert.equal((await api(`/usuarios/${negado}`, gestor, dados, 'PUT')).status, 404);
+                    assert.equal((await api(`/usuarios/${negado}/senha`, gestor, { senha: 'Negada123' })).status, 404);
+                    for (const ativo of [true, false]) {
+                        assert.equal((await api(`/usuarios/${negado}/status`, gestor, { ativo }, 'PATCH')).status, 404);
+                    }
+                }
+                assert.equal((await api(`/usuarios/${id}`, gestor, { ...dados, centroId: centroId % 3 + 1 }, 'PUT')).status, 403);
+                assert.equal((await api(`/usuarios/${id}`, gestor, { ...dados, perfil: 'admin' }, 'PUT')).status, 400);
+                assert.equal((await api(`/usuarios/${id}`, gestor, { ...dados, leitorId: leitores[(i + 1) % 3].usuario.leitorId }, 'PUT')).status, 400);
+                assert.equal((await api(`/usuarios/${id}`, gestor, dados, 'PUT')).status, 200);
+                assert.equal(await auth.autenticar(alvo.token), null);
+                const gravado = (await banco.query(`SELECT u.nome,u.email,u.perfil,u.leitor_id,u.centro_id,
+                    l.nome AS nome_leitor,l.email AS email_leitor,l.centro_id AS centro_leitor
+                    FROM usuarios u JOIN leitores l ON l.id=u.leitor_id WHERE u.id=$1`, [id])).rows[0];
+                assert.deepEqual(gravado, { nome: dados.nome, email: dados.email, perfil: 'leitor',
+                    leitor_id: alvo.usuario.leitorId, centro_id: null, nome_leitor: dados.nome,
+                    email_leitor: dados.email, centro_leitor: centroId });
+                const sessao = await auth.entrar(dados.email, 'Correta123');
+                assert.equal((await api(`/usuarios/${id}/status`, gestor, { ativo: false }, 'PATCH')).status, 200);
+                assert.equal(await auth.autenticar(sessao.token), null);
+                assert.equal((await login(dados.email, 'Correta123')).status, 403);
+                assert.equal((await api(`/usuarios/${id}/senha`, gestor, { senha: 'TemporariaLeitor123' })).status, 200);
+                assert.equal((await estado(id)).ativo, false);
+                assert.equal((await api(`/usuarios/${id}/status`, gestor, { ativo: true }, 'PATCH')).status, 200);
+                const nova = await auth.entrar(dados.email, 'TemporariaLeitor123');
+                assert.equal(nova.usuario.trocarSenha, true);
+                assert.equal(nova.usuario.centroId, centroId);
+                assert.equal(nova.usuario.leitorId, alvo.usuario.leitorId);
+                await auth.alterarSenha(id, nova.token, 'TemporariaLeitor123', 'DefinitivaLeitor123');
+                assert.equal((await login(dados.email, 'DefinitivaLeitor123')).status, 200);
+            }
+        });
         await t.test('login correto zera apenas a contagem da própria conta', async () => {
             const a = await conta('leitor'), b = await conta('leitor');
             for (let i = 0; i < 4; i++) { await login(a.email); await login(b.email); }

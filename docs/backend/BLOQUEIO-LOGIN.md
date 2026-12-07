@@ -30,7 +30,9 @@ Atualização visual de 07/12/2026: a coluna Situação usa tags arredondadas �
 | Coordenador | Coordenador, Educador, Outro e Leitor do próprio Centro |
 | Educador, Outro e Leitor | Nenhuma |
 
-O coordenador passa a visualizar contas de leitores do seu Centro na página Usuários, com a ação **Ativar** quando inativas. Essa inclusão não permite criar leitores por Usuários, editar sua conta, redefinir sua senha ou inativá-la por essa página. A gestão do cadastro e do acesso do leitor permanece na página Leitores, conforme as permissões existentes. Administradores não aparecem para o coordenador, mesmo que tenham vínculo pessoal no Centro dele.
+Correção de 07/12/2026: o coordenador pode **Editar**, **Ativar/Inativar** e **Redefinir senha** de leitores do próprio Centro na página Usuários, assim como faz com a equipe. Na edição, nome e e-mail são sincronizados entre a conta e o cadastro do leitor; o perfil e o vínculo pessoal são preservados. O coordenador não pode mudar o Centro do leitor nem gerenciar administradores ou contas de outros Centros, inclusive por chamadas diretas à API.
+
+O formulário mostra o perfil Leitor durante a edição, mas não permite alterá-lo. Ao salvar ou cancelar, o cadastro de novos usuários volta às opções Coordenador, Educador e Outro. O cadastro de novos leitores continua na página Leitores. As alterações de conta encerram as sessões anteriores; redefinir senha exige troca da senha temporária no próximo acesso e não reativa automaticamente uma conta inativa.
 
 Ativar zera o contador, remove a identificação do bloqueio e permite um novo ciclo de tentativas. Sessões antigas não são restauradas. Se a senha também foi esquecida, redefini-la é uma ação separada. O status do cadastro de leitor continua independente: um leitor com cadastro inativo também precisa ter esse cadastro ativado em Leitores para entrar.
 
@@ -61,7 +63,7 @@ A migração 017 foi aplicada no banco configurado neste ambiente. Para atualiza
 
 ## Validação
 
-A suíte completa com PostgreSQL passou com **131 testes, nenhuma falha e nenhum teste ignorado**. Depois de acrescentar a verificação de reativações repetidas no mesmo IP e ajustar o limitador secundário, a execução direcionada final passou com **22 testes**, sem falhas nem testes ignorados. As contagens se sobrepõem.
+Validação de 07/12/2026: a suíte completa com PostgreSQL passou com **133 testes, nenhuma falha e nenhum teste ignorado**. Inclui edição, inativação, ativação e redefinição de senha de leitores pelos coordenadores dos três Centros, sincronização dos dados de conta/leitor, revogação de sessões e recusa de alterações em administradores ou leitores de outro Centro. Também cobre a apresentação das ações e o formulário de edição do leitor no perfil de coordenador.
 
 Os testes usam schemas temporários, sem bloquear contas reais. Cobrem os cinco perfis, quinta falha, persistência entre instâncias, normalização do e-mail, sucesso em outra conta, revogação de sessões, doze tentativas concorrentes, rollback quando a revogação falha, permissões entre Centros, reativações repetidas, contas inativas manualmente e recuperação local de administrador. A interface é exercitada com DOM simulado; não foi feita inspeção visual em navegador.
 

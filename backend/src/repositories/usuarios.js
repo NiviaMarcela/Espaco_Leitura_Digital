@@ -3,7 +3,7 @@ import { validarCredenciais } from '../validacao/acesso.js';
 import { hashSenha, validarSenha } from './autenticacao.js';
 
 export function criarRepositorioUsuarios(banco, autor = null) {
-    async function alterar(id, operacao, permitirLeitor = false) {
+    async function alterar(id, operacao) {
         if (!Number.isInteger(id) || id < 1) throw erroHttp(400, 'Usuário inválido.');
         const c = await banco.connect();
         try {
@@ -18,7 +18,7 @@ export function criarRepositorioUsuarios(banco, autor = null) {
             usuario = (await c.query('SELECT * FROM usuarios WHERE id=$1 FOR UPDATE', [id])).rows[0];
             if (!usuario) throw erroHttp(404, 'Usuário não encontrado.');
             const centroAlvo = usuario.perfil === 'leitor' ? leitor?.centro_id : usuario.centro_id;
-            const perfisPermitidos = ['coordenador','professor','funcionario', ...(permitirLeitor ? ['leitor'] : [])];
+            const perfisPermitidos = ['coordenador','professor','funcionario','leitor'];
             if (responsavel?.perfil === 'coordenador' && (!Number.isInteger(responsavel.centro_id) || centroAlvo !== responsavel.centro_id || !perfisPermitidos.includes(usuario.perfil))) throw erroHttp(404, 'Usuário não encontrado no seu Centro.');
             await operacao(c, usuario, responsavel);
             await c.query('DELETE FROM sessoes WHERE usuario_id=$1', [id]);
@@ -64,7 +64,7 @@ export function criarRepositorioUsuarios(banco, autor = null) {
                     if (!outros.rowCount) throw erroHttp(409, 'Mantenha pelo menos um administrador ativo.');
                 }
                 await c.query('UPDATE usuarios SET ativo=$2,tentativas_login=0,bloqueado_login_em=NULL WHERE id=$1',[id,ativo]);
-            }, ativo);
+            });
         },
         // Uso exclusivo do comando local de recuperação, sem rota HTTP.
         async recuperarAdministrador(email, senha) {

@@ -95,18 +95,31 @@ test('coordenador recebe perfis locais e ações de equipe e consulta recuperaç
     assert.equal(acoes.children.length,3);assert.deepEqual(acoes.children.map(b=>b.textContent),['Editar','Redefinir senha','Inativar']);
 });
 
-test('coordenador vê bloqueio do leitor e recebe somente a ação Ativar',async()=>{
+test('coordenador vê bloqueio do leitor e recebe edição, senha e ativação',async()=>{
     const {get,pedidos}=await preparar('coordenador',[],{perfil:'leitor',ativo:false,bloqueadoLoginEm:'2026-12-06T12:00:00Z'});
     const linha=get('tabelaUsuarios').children[0];
     assert.equal(linha.children[4].children[0].textContent,'Bloqueado (5 tentativas)');
     const botoes=linha.children[5].children;
-    assert.deepEqual(botoes.map(b=>b.textContent),['Ativar']);
-    await botoes[0].eventos.click();
+    assert.deepEqual(botoes.map(b=>b.textContent),['Editar','Redefinir senha','Ativar']);
+    await botoes[2].eventos.click();
     const pedido=pedidos.find(p=>p.url==='/api/usuarios/2/status');
     assert.equal(pedido.method,'PATCH');assert.deepEqual(JSON.parse(pedido.body),{ativo:true});
 });
 
-test('coordenador não recebe ações de edição ou inativação para leitor ativo',async()=>{
-    const {get}=await preparar('coordenador',[],{perfil:'leitor',ativo:true});
-    assert.equal(get('tabelaUsuarios').children[0].children[5].children.length,0);
+test('coordenador edita leitor ativo mantendo perfil e Centro e retorna ao cadastro de equipe',async()=>{
+    const {get,pedidos}=await preparar('coordenador',[],{perfil:'leitor',ativo:true});
+    const botoes=get('tabelaUsuarios').children[0].children[5].children;
+    assert.deepEqual(botoes.map(b=>b.textContent),['Editar','Redefinir senha','Inativar']);
+    await botoes[0].eventos.click();
+    assert.equal(get('perfilUsuario').value,'leitor');
+    assert.equal(get('perfilUsuario').disabled,true);
+    assert.ok(get('perfilUsuario').children.some(o=>o.value==='leitor'));
+    assert.equal(get('grupoCentroUsuario').hidden,false);
+    assert.equal(get('centroUsuario').value,1);
+    get('nomeUsuario').value='Leitora editada';get('emailUsuario').value='novo@teste.invalid';
+    await get('formUsuario').eventos.submit({preventDefault(){}});
+    const pedido=pedidos.find(p=>p.url==='/api/usuarios/2' && p.method==='PUT');
+    assert.deepEqual(JSON.parse(pedido.body),{nome:'Leitora editada',email:'novo@teste.invalid',centroId:1});
+    assert.deepEqual(get('perfilUsuario').children.map(o=>o.value),['coordenador','professor','funcionario']);
+    assert.equal(get('perfilUsuario').disabled,false);
 });
