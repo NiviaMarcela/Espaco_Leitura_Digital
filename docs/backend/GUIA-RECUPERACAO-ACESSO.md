@@ -36,7 +36,7 @@ Contas inativas não são reativadas pela recuperação. Se uma conta for inativ
 - Nenhuma credencial é enviada por resposta pública, registrada no pedido ou incluída em logs.
 - A senha e a revogação de sessões são gravadas junto com o encerramento do pedido. Concorrência não permite atender duas vezes.
 
-## Se todos os administradores esquecerem a senha
+## Se todos os administradores esquecerem a senha ou forem bloqueados
 
 O responsável técnico, com acesso autorizado ao computador/servidor e ao banco, pode executar no diretório backend:
 
@@ -44,9 +44,9 @@ O responsável técnico, com acesso autorizado ao computador/servidor e ao banco
 npm run admin:recuperar
 ```
 
-O programa pede o e-mail de um administrador ativo, a nova senha temporária e sua confirmação. A digitação da senha não é exibida nem passada como argumento do comando. Não cria contas, não promove usuários, não reativa contas e não altera permissões de administradores. Encerra as sessões anteriores e exige a troca da senha no login.
+O programa pede o e-mail de um administrador ativo ou bloqueado automaticamente pelas cinco tentativas, a nova senha temporária e sua confirmação. A digitação da senha não é exibida nem passada como argumento do comando. Não cria contas, não promove usuários e não altera permissões. Remove o bloqueio automático, zera as tentativas, encerra as sessões anteriores e exige a troca da senha no login. Administradores inativados manualmente são recusados.
 
-Esse procedimento é administrativo local, não é uma rota pública. Exige confiança no responsável e proteção das credenciais do banco. Não foi executado sobre uma conta real durante o desenvolvimento. Se não houver administrador ativo, é necessário corrigir a situação por suporte técnico autorizado; o script não contorna a inativação.
+Esse procedimento é administrativo local, não é uma rota pública. Exige confiança no responsável e proteção das credenciais do banco. Não foi executado sobre uma conta real durante o desenvolvimento. Veja [a regra de bloqueio e reativação](BLOQUEIO-LOGIN.md), inclusive a atuação do coordenador para leitores do próprio Centro.
 
 ## Arquivos e funções
 
@@ -56,7 +56,7 @@ Esse procedimento é administrativo local, não é uma rota pública. Exige conf
 - `backend/src/routes/recuperacao.js`: `POST /api/auth/recuperacao`, `GET /api/recuperacoes`, `POST /api/recuperacoes/:id/concluir`, limitação de envios e autorização.
 - `usuarios.html` e `frontend/pages/usuarios/usuarios.js`: fila, verificação e uso do formulário de senha temporária.
 - `backend/database/010_recuperacao_assistida.sql`: fila, unicidade de pedidos pendentes e registro dos atendimentos. Aplicar com `npm run db:migrate`.
-- `backend/scripts/recuperar-admin.js`: recuperação local de emergência de administrador ativo.
+- `backend/scripts/recuperar-admin.js`: recuperação local de emergência de administrador ativo ou bloqueado automaticamente por tentativas.
 
 ## Validação
 

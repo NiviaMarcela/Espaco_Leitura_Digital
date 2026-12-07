@@ -109,7 +109,7 @@ Detalhes que fazem diferença:
 - O cadastro e acesso dos leitores também podem ser tratados na tela Leitores pela equipe de gestão. Esse caminho não permite redefinir a senha de contas da equipe.
 - No banco e no código, o perfil exibido como **Outro** ainda usa o valor `funcionario`. Isso mantém a compatibilidade dos registros existentes.
 - A edição de um usuário mantém seu perfil e seu vínculo pessoal; não é uma operação de promoção de perfil.
-- Não é permitido inativar a própria conta, nem deixar o sistema sem um administrador ativo.
+- Na inativação manual, não é permitido inativar a própria conta nem deixar o sistema sem um administrador ativo. O bloqueio automático por cinco senhas incorretas vale para todos os perfis, inclusive administradores; existe recuperação técnica local para administradores bloqueados.
 - Todos os perfis podem reservar para si. A equipe completa seu cadastro pessoal na Biblioteca quando ainda não possui um vínculo com `leitores`.
 - A reserva pessoal do administrador pode usar os três Centros. O cadastro de empréstimo direto, em contrapartida, exige que leitor e exemplar tenham o mesmo Centro.
 
@@ -178,6 +178,8 @@ O histórico destaca localidade, quantidade enviada, quantidade retornada e sald
 ### Usuários e relatórios
 
 Usuários reúne criação de contas, edição, situação ativa/inativa, redefinição de senha e atendimento da fila de recuperação, respeitando o perfil e o Centro.
+
+Atualização de 06/12/2026: na quinta senha incorreta consecutiva, a conta fica inativa e as sessões são encerradas. O contador é persistido no banco. A gestão usa **Ativar** para zerar a contagem e liberar o acesso; coordenadores podem reativar equipe e leitores do próprio Centro, sem acesso a administradores. Veja [Bloqueio de login](backend/BLOQUEIO-LOGIN.md).
 
 Relatórios consulta os empréstimos, filtra pessoa/período/situação e destaca “Em aberto”, “Devolvido” e “Inadimplente”. Neste contexto, “Inadimplente” é o rótulo visual de empréstimo atrasado, sem significar dívida financeira calculada.
 
@@ -354,7 +356,7 @@ Os comandos de aplicação ficam no `backend/package.json` e devem ser usados a 
 | `npm install` | Instalar dependências. |
 | `npm run db:migrate` | Aplicar a sequência de migrações pendentes no banco configurado. |
 | `npm run admin:criar` | Inicializar o primeiro administrador por terminal interativo. Administradores adicionais são criados pelo sistema. |
-| `npm run admin:recuperar` | Recuperar acesso de um administrador ativo pelo terminal. |
+| `npm run admin:recuperar` | Recuperar acesso de um administrador ativo ou bloqueado automaticamente pelas tentativas, pelo terminal. |
 | `npm run dev` | Executar com reinício automático ao alterar arquivos. |
 | `npm start` | Iniciar o servidor sem monitoramento de arquivos. |
 | `npm test` | Executar a suíte padrão do Node. |
@@ -372,7 +374,7 @@ Nesta análise foi executado **`node --test --test-reporter=dot`**, no backend, 
 | Bootstrap/ícones por CDN | Estilos e componentes dependem de acesso à CDN quando não estão no cache. |
 | Servidor vinculado a `127.0.0.1` | Execução atual é local; acesso de outros computadores exige planejamento de publicação, HTTPS e configuração apropriada. |
 | Listagens completas e filtros no navegador | Paginação e filtros no servidor podem ser necessários com crescimento do acervo. |
-| Limitadores de tentativas em memória | Reinício do servidor limpa contadores; múltiplas instâncias exigiriam coordenação externa. |
+| Limitadores auxiliares em memória | Cadastro público, pedidos de recuperação e proteção de login para e-mails inexistentes usam memória. O limite de cinco senhas incorretas de contas existentes é persistido no PostgreSQL. |
 | Documentos históricos | Há textos antigos sobre limites, modalidades e nomes de perfis. Para apresentar a revisão analisada, priorize este guia e o código vigente. |
 
 Esses pontos foram registrados como observações, sem alteração das funcionalidades nesta tarefa.

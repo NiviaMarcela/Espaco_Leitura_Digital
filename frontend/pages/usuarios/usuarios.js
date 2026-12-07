@@ -36,21 +36,29 @@ async function carregar() {
         const linha = el('tabelaUsuarios').insertRow();
         for (const valor of [usuario.nome, usuario.email,
             ({ admin:'Administrador', coordenador:'Coordenador', professor:'Educador', funcionario:'Outro', leitor:'Leitor' })[usuario.perfil],
-            usuario.centro || 'Todos os Centros', usuario.ativo ? 'Ativo' : 'Inativo']) linha.insertCell().textContent = valor;
+            usuario.centro || 'Todos os Centros']) linha.insertCell().textContent = valor;
+        const situacao = document.createElement('span');
+        situacao.className = 'badge rounded-pill ' + (usuario.ativo ? 'text-bg-success'
+            : usuario.bloqueadoLoginEm ? 'text-bg-danger' : 'text-bg-secondary');
+        situacao.textContent = usuario.ativo ? 'Ativo' : usuario.bloqueadoLoginEm ? 'Bloqueado (5 tentativas)' : 'Inativo';
+        linha.insertCell().append(situacao);
         const acoes = linha.insertCell();
-
-        for (const [texto, classe, acao] of [
+        const apenasReativacao = usuarioAtual?.perfil === 'coordenador' && usuario.perfil === 'leitor';
+        const botoes = apenasReativacao
+            ? (usuario.ativo ? [] : [['Ativar','btn-success',()=>alterarSituacao(usuario)]])
+            : [
             ['Editar','btn-primary',()=>editar(usuario)],
             ['Redefinir senha','btn-warning',()=>abrirSenha(usuario)],
             [usuario.ativo?'Inativar':'Ativar',usuario.ativo?'btn-outline-danger':'btn-success',()=>alterarSituacao(usuario)]
-        ]) {
+        ];
+        for (const [texto, classe, acao] of botoes) {
             const botao = document.createElement('button');
             botao.type='button';botao.className='btn btn-sm me-2 mb-1 '+classe;botao.textContent=texto;
             botao.disabled = texto==='Inativar' && usuario.id===usuarioAtual?.id;
             botao.addEventListener('click',acao);acoes.append(botao);
         }
     }
-    el('limiteAdministradores').textContent = usuarioAtual?.perfil === 'coordenador' ? 'Equipe do seu Centro. Você pode cadastrar, editar, ativar/inativar e redefinir senhas da equipe deste Centro.' : `${usuarios.filter(u => u.perfil === 'admin').length} conta(s) de administrador. Todos os perfis podem ter contas sem limite de quantidade.`;
+    el('limiteAdministradores').textContent = usuarioAtual?.perfil === 'coordenador' ? 'Contas do seu Centro. Você pode gerenciar a equipe e reativar o acesso de leitores. Cinco senhas incorretas consecutivas bloqueiam a conta até a reativação.' : `${usuarios.filter(u => u.perfil === 'admin').length} conta(s) de administrador. Sem limite de contas. Cinco senhas incorretas consecutivas bloqueiam a conta até a reativação.`;
     leitores = await api('/leitores');
     el('leitorUsuario').replaceChildren(new Option('Selecione um leitor sem acesso', ''));
     leitores.filter(l => !l.temAcesso && l.status === 'Ativo' && l.email).forEach(l => el('leitorUsuario').add(new Option(`${l.nome} · ${l.centro}`,l.id)));
@@ -112,7 +120,7 @@ function editar(usuario) {
 }
 el('cancelarEdicaoUsuario').addEventListener('click',()=>{if(!operando)limparEdicao();});
 async function alterarSituacao(usuario) {
-    if (operando || !confirm((usuario.ativo?'Inativar':'Ativar')+' a conta de '+usuario.nome+'?'+(usuario.ativo?' O acesso será encerrado. O histórico será preservado.':''))) return;
+    if (operando || !confirm((usuario.ativo?'Inativar':'Ativar')+' a conta de '+usuario.nome+'?'+(usuario.ativo?' O acesso será encerrado. O histórico será preservado.':' A contagem de tentativas incorretas será zerada.'))) return;
     operando=true;
     try {
         await api('/usuarios/'+usuario.id+'/status',{ativo:!usuario.ativo},'PATCH');

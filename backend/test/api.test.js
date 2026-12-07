@@ -150,6 +150,11 @@ test("cadastro público cria leitor ativo sem abrir a área administrativa", asy
     }, undefined, async () => ({
         async query(sql, valores = []) {
             transacao.push(sql);
+            if (sql.includes('FROM usuarios u LEFT JOIN leitores l')) {
+                return { rows: [{ id: 25, email: dadosUsuario[0], senha_hash: dadosUsuario[1],
+                    perfil: 'leitor', leitor_id: dadosUsuario[2], trocar_senha: false, nome: 'Pessoa de teste',
+                    ativo: true, tentativas_login: 0, leitor_status: 'Ativo' }] };
+            }
             if (sql.includes('INSERT INTO leitores')) {
                 dadosLeitor = valores;
                 return { rowCount: 1, rows: [{ id: 15 }] };

@@ -117,6 +117,7 @@ São aplicadas na ordem cadastrada em `scripts/migrate.js`. A tabela `schema_mig
 | [backend/database/014_administradores_sem_limite.sql](../backend/database/014_administradores_sem_limite.sql) | Remove vagas e limite de administradores, preservando vínculos válidos dos perfis. |
 | [backend/database/015_categorias_por_centro.sql](../backend/database/015_categorias_por_centro.sql) | Cria categorias por Centro, separa descrições antes compartilhadas e cria relacionamentos compostos entre categorias, livros e exemplares. |
 | [backend/database/016_livro_vivo_doacao.sql](../backend/database/016_livro_vivo_doacao.sql) | Unifica a modalidade em `doacao` e preserva o valor antigo em `modalidade_anterior`. |
+| [backend/database/017_bloqueio_login.sql](../backend/database/017_bloqueio_login.sql) | Persiste tentativas de login e bloqueio automático após cinco senhas incorretas. |
 
 ## 8. Scripts administrativos
 

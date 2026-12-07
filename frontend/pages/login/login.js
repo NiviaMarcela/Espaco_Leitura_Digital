@@ -11,7 +11,7 @@ function destino(usuario) {
 
 form.addEventListener('submit', async evento => {
     evento.preventDefault();
-    if (!form.reportValidity()) return;
+    if (botao.disabled || !form.reportValidity()) return;
     erro.textContent = '';
     botao.disabled = true;
     botao.textContent = 'Entrando…';

@@ -315,10 +315,10 @@ test('PostgreSQL: perfis, isolamento dos três Centros e ciclo completo de reser
             assert.equal((await api('/api/usuarios/'+id+'/status',admin,{ativo:'false'},'PATCH')).status,400);
             assert.equal((await api('/api/usuarios/'+id+'/status',admin,{ativo:false},'PATCH')).status,200);
             assert.equal((await api('/api/auth/me',cookie)).status,401);
-            assert.equal((await api('/api/auth/login',null,{email:dados.email,senha:'Atual1234'})).status,401);
+            assert.equal((await api('/api/auth/login',null,{email:dados.email,senha:'Atual1234'})).status,403);
             assert.equal((await api('/api/usuarios/'+id+'/senha',admin,{senha:'curta'})).status,400);
             assert.equal((await api('/api/usuarios/'+id+'/senha',admin,{senha:'Temporaria123'})).status,200);
-            assert.equal((await api('/api/auth/login',null,{email:dados.email,senha:'Temporaria123'})).status,401);
+            assert.equal((await api('/api/auth/login',null,{email:dados.email,senha:'Temporaria123'})).status,403);
             assert.equal((await banco.query('SELECT status FROM reservas WHERE id=$1',[reserva.body.id])).rows[0].status,'Pendente');
             assert.equal((await api('/api/usuarios/'+id+'/status',admin,{ativo:true},'PATCH')).status,200);
             assert.equal((await api('/api/auth/me',cookie)).status,401);
@@ -443,7 +443,7 @@ test('PostgreSQL: perfis, isolamento dos três Centros e ciclo completo de reser
                 }
                 for(const perfil of ['admin','leitor']) assert.equal((await api('/api/usuarios',coord,{nome:'Negado',email:'negado@teste.invalid',senha:'Negado123',perfil,centroId,leitorId:leitores[i].id})).status,403);
                 const lista=(await api('/api/usuarios?centroId=99',coord)).body;
-                assert.ok(lista.length>=3);assert.ok(lista.every(u=>u.centroId===centroId && ['coordenador','professor','funcionario'].includes(u.perfil)));
+                assert.ok(lista.length>=3);assert.ok(lista.every(u=>u.centroId===centroId && ['coordenador','professor','funcionario','leitor'].includes(u.perfil)));
 
                 assert.equal((await api('/api/recuperacoes',coord)).status,200);
             }

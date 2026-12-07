@@ -3,7 +3,7 @@ import { validarCredenciais } from '../validacao/acesso.js';
 import { hashSenha, validarSenha } from './autenticacao.js';
 
 export function criarRepositorioUsuarios(banco, autor = null) {
-    async function alterar(id, operacao) {
+    async function alterar(id, operacao, permitirLeitor = false) {
         if (!Number.isInteger(id) || id < 1) throw erroHttp(400, 'Usuário inválido.');
         const c = await banco.connect();
         try {
@@ -11,12 +11,15 @@ export function criarRepositorioUsuarios(banco, autor = null) {
             await c.query('SELECT pg_advisory_xact_lock(20261102)');
             const responsavel = autor ? (await c.query('SELECT id,perfil,centro_id,ativo FROM usuarios WHERE id=$1', [autor.id])).rows[0] : null;
             if (autor && (!responsavel?.ativo || !['admin','coordenador'].includes(responsavel.perfil))) throw erroHttp(403, 'Sua conta não permite gerenciar usuários.');
-            const usuario = (await c.query('SELECT * FROM usuarios WHERE id=$1', [id])).rows[0];
+            let usuario = (await c.query('SELECT * FROM usuarios WHERE id=$1', [id])).rows[0];
             if (!usuario) throw erroHttp(404, 'Usuário não encontrado.');
-            if (responsavel?.perfil === 'coordenador' && (!Number.isInteger(responsavel.centro_id) || usuario.centro_id !== responsavel.centro_id || !['coordenador','professor','funcionario'].includes(usuario.perfil))) throw erroHttp(404, 'Usuário não encontrado no seu Centro.');
             // A circulação e a edição de leitores também bloqueiam primeiro o leitor.
-            if (usuario.leitor_id) await c.query('SELECT id FROM leitores WHERE id=$1 FOR UPDATE', [usuario.leitor_id]);
-            await c.query('SELECT id FROM usuarios WHERE id=$1 FOR UPDATE', [id]);
+            const leitor = usuario.leitor_id ? (await c.query('SELECT id,centro_id FROM leitores WHERE id=$1 FOR UPDATE', [usuario.leitor_id])).rows[0] : null;
+            usuario = (await c.query('SELECT * FROM usuarios WHERE id=$1 FOR UPDATE', [id])).rows[0];
+            if (!usuario) throw erroHttp(404, 'Usuário não encontrado.');
+            const centroAlvo = usuario.perfil === 'leitor' ? leitor?.centro_id : usuario.centro_id;
+            const perfisPermitidos = ['coordenador','professor','funcionario', ...(permitirLeitor ? ['leitor'] : [])];
+            if (responsavel?.perfil === 'coordenador' && (!Number.isInteger(responsavel.centro_id) || centroAlvo !== responsavel.centro_id || !perfisPermitidos.includes(usuario.perfil))) throw erroHttp(404, 'Usuário não encontrado no seu Centro.');
             await operacao(c, usuario, responsavel);
             await c.query('DELETE FROM sessoes WHERE usuario_id=$1', [id]);
             await c.query('COMMIT');
@@ -60,7 +63,20 @@ export function criarRepositorioUsuarios(banco, autor = null) {
                     const outros = await c.query("SELECT id FROM usuarios WHERE perfil='admin' AND ativo=true AND id<>$1", [id]);
                     if (!outros.rowCount) throw erroHttp(409, 'Mantenha pelo menos um administrador ativo.');
                 }
-                await c.query('UPDATE usuarios SET ativo=$2 WHERE id=$1',[id,ativo]);
+                await c.query('UPDATE usuarios SET ativo=$2,tentativas_login=0,bloqueado_login_em=NULL WHERE id=$1',[id,ativo]);
+            }, ativo);
+        },
+        // Uso exclusivo do comando local de recuperação, sem rota HTTP.
+        async recuperarAdministrador(email, senha) {
+            if (autor) throw erroHttp(403, 'Use a recuperação administrativa local.');
+            const credenciais = validarCredenciais({ email, senha });
+            const senhaHash = await hashSenha(validarSenha(senha, 'Senha temporária'));
+            const conta = (await banco.query("SELECT id FROM usuarios WHERE lower(email)=$1 AND perfil='admin'", [credenciais.email])).rows[0];
+            if (!conta) throw erroHttp(404, 'Administrador não encontrado.');
+            return alterar(conta.id, async (c, u) => {
+                if (u.perfil !== 'admin' || (!u.ativo && !u.bloqueado_login_em)) throw erroHttp(403, 'Administrador inativado manualmente. Nenhuma conta foi alterada.');
+                await c.query(`UPDATE usuarios SET senha_hash=$2,trocar_senha=true,ativo=true,
+                    tentativas_login=0,bloqueado_login_em=NULL WHERE id=$1`, [u.id, senhaHash]);
             });
         },
         async redefinirSenha(id, senha) {
@@ -73,9 +89,9 @@ export function criarRepositorioUsuarios(banco, autor = null) {
             const centro = autor?.perfil === 'coordenador' ? autor.centroId : null;
             if (autor?.perfil === 'coordenador' && !Number.isInteger(centro)) throw erroHttp(403, 'Conta sem Centro válido.');
             return (await banco.query(`SELECT u.id, COALESCE(u.nome,l.nome,'Administrador') AS nome,
-                u.email, u.perfil, u.ativo, u.leitor_id AS "leitorId", COALESCE(u.centro_id,l.centro_id) AS "centroId", c.nome AS centro
+                u.email, u.perfil, u.ativo, u.bloqueado_login_em AS "bloqueadoLoginEm", u.leitor_id AS "leitorId", COALESCE(u.centro_id,l.centro_id) AS "centroId", c.nome AS centro
                 FROM usuarios u LEFT JOIN leitores l ON l.id=u.leitor_id
-                LEFT JOIN centros c ON c.id=COALESCE(u.centro_id,l.centro_id) WHERE ($1::integer IS NULL OR (u.centro_id=$1 AND u.perfil IN ('coordenador','professor','funcionario'))) ORDER BY u.id`, [centro])).rows;
+                LEFT JOIN centros c ON c.id=COALESCE(u.centro_id,l.centro_id) WHERE ($1::integer IS NULL OR (COALESCE(u.centro_id,l.centro_id)=$1 AND u.perfil IN ('coordenador','professor','funcionario','leitor'))) ORDER BY u.id`, [centro])).rows;
         },
         async criar(dados, autor = null) {
             if (autor?.perfil === 'coordenador' && (!['coordenador','professor','funcionario'].includes(dados?.perfil) || !Number.isInteger(autor.centroId) || dados.centroId !== autor.centroId)) throw erroHttp(403, 'Cadastre coordenadores, educadores ou usuários do perfil Outro somente no seu Centro.');

@@ -6,6 +6,8 @@ const scrypt = promisify(scryptCallback);
 const DURACAO_SESSAO_MS = 8 * 60 * 60 * 1000;
 const TAMANHO_HASH = 64;
 const HASH_DUMMY = `scrypt$16384$8$1$${'0'.repeat(32)}$${'0'.repeat(128)}`;
+export const LIMITE_TENTATIVAS_LOGIN = 5;
+export const MENSAGEM_ACESSO_BLOQUEADO = 'Acesso bloqueado ou inativo, entre em contato com o coordenador do seu centro.';
 
 export function validarSenha(senha, nome = 'Senha') {
     if (typeof senha !== 'string' || senha.length < 8 || senha.length > 128) {
@@ -63,10 +65,10 @@ export function criarRepositorioAutenticacao(banco) {
         };
     }
 
-    async function criarSessao(usuario) {
+    async function criarSessao(usuario, conexao = banco) {
         const token = randomBytes(32).toString('base64url');
         const expira = new Date(Date.now() + DURACAO_SESSAO_MS);
-        await banco.query('INSERT INTO sessoes(usuario_id, token_hash, expira_em) VALUES ($1,$2,$3)',
+        await conexao.query('INSERT INTO sessoes(usuario_id, token_hash, expira_em) VALUES ($1,$2,$3)',
             [usuario.id, hashToken(token), expira]);
         return { token, usuario: usuarioPublico(usuario), expira };
     }
@@ -121,21 +123,41 @@ export function criarRepositorioAutenticacao(banco) {
         },
 
         async entrar(email, senha) {
-            const resultado = await banco.query(`SELECT u.id, u.email, u.senha_hash, u.perfil,
+            const resultado = await transacao(async conexao => {
+                // A mesma linha serializa login, bloqueio, reativação e alteração de senha.
+                const consulta = await conexao.query(`SELECT u.id, u.email, u.senha_hash, u.perfil,
+                    u.ativo, u.tentativas_login, l.status AS leitor_status,
                     u.leitor_id, u.trocar_senha, COALESCE(u.nome,l.nome) AS nome,
                     COALESCE(u.centro_id,l.centro_id) AS centro_id
                 FROM usuarios u LEFT JOIN leitores l ON l.id=u.leitor_id
-                WHERE lower(u.email)=$1 AND u.ativo=true AND (u.perfil IN ('admin','coordenador','professor','funcionario') OR l.status='Ativo')`,
-            [normalizarEmail(email)]);
-            const usuario = resultado.rows[0];
-            if (!usuario) {
-                if (typeof senha === 'string') await verificarSenha(senha, HASH_DUMMY);
-                throw erroHttp(401, 'E-mail ou senha inválidos.');
-            }
-            if (typeof senha !== 'string' || !await verificarSenha(senha, usuario.senha_hash)) {
-                throw erroHttp(401, 'E-mail ou senha inválidos.');
-            }
-            return criarSessao(usuario);
+                WHERE lower(u.email)=$1 FOR UPDATE OF u`, [normalizarEmail(email)]);
+                const usuario = consulta.rows[0];
+                if (!usuario) {
+                    if (typeof senha === 'string') await verificarSenha(senha, HASH_DUMMY);
+                    const erro = erroHttp(401, 'E-mail ou senha inválidos.');
+                    erro.contaInexistente = true;
+                    return { erro };
+                }
+                if (!usuario.ativo || (usuario.perfil === 'leitor' && usuario.leitor_status !== 'Ativo')) {
+                    return { erro: erroHttp(403, MENSAGEM_ACESSO_BLOQUEADO) };
+                }
+                if (typeof senha !== 'string' || !await verificarSenha(senha, usuario.senha_hash)) {
+                    const tentativas = usuario.tentativas_login + 1;
+                    const bloqueado = tentativas >= LIMITE_TENTATIVAS_LOGIN;
+                    await conexao.query(`UPDATE usuarios SET tentativas_login=$2,
+                        ativo=CASE WHEN $3 THEN false ELSE ativo END,
+                        bloqueado_login_em=CASE WHEN $3 THEN now() ELSE NULL END WHERE id=$1`,
+                    [usuario.id, tentativas, bloqueado]);
+                    if (bloqueado) await conexao.query('DELETE FROM sessoes WHERE usuario_id=$1', [usuario.id]);
+                    // Retorna o erro somente depois do COMMIT, para preservar a contagem/bloqueio.
+                    return { erro: erroHttp(bloqueado ? 403 : 401,
+                        bloqueado ? MENSAGEM_ACESSO_BLOQUEADO : 'E-mail ou senha inválidos.') };
+                }
+                await conexao.query('UPDATE usuarios SET tentativas_login=0 WHERE id=$1', [usuario.id]);
+                return { sessao: await criarSessao(usuario, conexao) };
+            });
+            if (resultado.erro) throw resultado.erro;
+            return resultado.sessao;
         },
 
         async autenticar(token) {

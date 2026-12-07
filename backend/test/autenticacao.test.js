@@ -42,13 +42,15 @@ async function iniciar(t, perfil, trocarSenha = false) {
     const usuario = {
         id: 8, email: 'leitor@example.org', senha_hash: await hashSenha(senha),
         perfil, centro_id: perfil === 'leitor' ? 1 : null, leitor_id: perfil === 'leitor' ? 42 : null,
-        trocar_senha: trocarSenha, nome: perfil === 'leitor' ? 'Leitora Teste' : null
+        trocar_senha: trocarSenha, nome: perfil === 'leitor' ? 'Leitora Teste' : null,
+        ativo: true, tentativas_login: 0, leitor_status: 'Ativo'
     };
     let tokenHash = null;
     const banco = {
         async connect() { return { query: banco.query, release() {} }; },
         async query(sql, valores = []) {
             if (['BEGIN', 'COMMIT', 'ROLLBACK'].includes(sql)) return { rows: [], rowCount: 0 };
+            if (sql.startsWith('UPDATE usuarios SET tentativas_login=0')) return { rows: [], rowCount: 1 };
             if (sql.includes('FROM usuarios u LEFT JOIN leitores l')) {
                 assert.match(sql, /COALESCE\(u\.centro_id,l\.centro_id\) AS centro_id/);
                 return { rows: [usuario], rowCount: 1 };

@@ -13,10 +13,10 @@ class Elemento {
     insertCell(){return this.insertRow();}
     reset(){} focus(){} scrollIntoView(){} reportValidity(){return true;}
 }
-async function preparar(perfil='admin',solicitacoes=[]){
+async function preparar(perfil='admin',solicitacoes=[],alteracoes={}){
     const elementos=new Map(),pedidos=[];const get=id=>{if(!elementos.has(id))elementos.set(id,new Elemento());return elementos.get(id);};
     get('avisoSolicitacoesSenha').hidden=true;
-    const usuario={id:2,nome:'Professor',email:'prof@teste.invalid',perfil:'professor',centroId:1,ativo:true};
+    const usuario={id:2,nome:'Professor',email:'prof@teste.invalid',perfil:'professor',centroId:1,ativo:true,...alteracoes};
     const contexto=vm.createContext({
         document:{getElementById:get,createElement:()=>new Elemento(),dispatchEvent(){}},Option:Elemento,AbortSignal,Event,
         FormData:class{constructor(){return [['nome',get('nomeUsuario').value],['email',get('emailUsuario').value],['centroId',get('centroUsuario').value]];}},
@@ -93,4 +93,20 @@ test('coordenador recebe perfis locais e ações de equipe e consulta recuperaç
     assert.equal(pedidos.some(p=>p.url==='/api/recuperacoes'),true);
     const acoes=get('tabelaUsuarios').children[0].children[5];
     assert.equal(acoes.children.length,3);assert.deepEqual(acoes.children.map(b=>b.textContent),['Editar','Redefinir senha','Inativar']);
+});
+
+test('coordenador vê bloqueio do leitor e recebe somente a ação Ativar',async()=>{
+    const {get,pedidos}=await preparar('coordenador',[],{perfil:'leitor',ativo:false,bloqueadoLoginEm:'2026-12-06T12:00:00Z'});
+    const linha=get('tabelaUsuarios').children[0];
+    assert.equal(linha.children[4].children[0].textContent,'Bloqueado (5 tentativas)');
+    const botoes=linha.children[5].children;
+    assert.deepEqual(botoes.map(b=>b.textContent),['Ativar']);
+    await botoes[0].eventos.click();
+    const pedido=pedidos.find(p=>p.url==='/api/usuarios/2/status');
+    assert.equal(pedido.method,'PATCH');assert.deepEqual(JSON.parse(pedido.body),{ativo:true});
+});
+
+test('coordenador não recebe ações de edição ou inativação para leitor ativo',async()=>{
+    const {get}=await preparar('coordenador',[],{perfil:'leitor',ativo:true});
+    assert.equal(get('tabelaUsuarios').children[0].children[5].children.length,0);
 });

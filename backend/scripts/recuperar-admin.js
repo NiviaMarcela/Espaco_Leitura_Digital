@@ -36,10 +36,8 @@ try {
     const senha = await senhaOculta('Senha (8 a 128 caracteres; não será exibida): ');
     const confirmacao = await senhaOculta('Repita a senha: ');
     if (senha !== confirmacao) throw new Error('As senhas não coincidem.');
-    const resultado = await banco.query("SELECT id FROM usuarios WHERE lower(email)=$1 AND perfil='admin' AND ativo=true", [email.trim().toLowerCase()]);
-    if (!resultado.rowCount) throw new Error('Administrador ativo não encontrado. Nenhuma conta foi alterada.');
-    await criarRepositorioUsuarios(banco).redefinirSenha(resultado.rows[0].id, senha);
-    console.log('Senha temporária redefinida. Entre e altere a senha. As sessões anteriores foram encerradas.');
+    await criarRepositorioUsuarios(banco).recuperarAdministrador(email, senha);
+    console.log('Administrador recuperado. Senha temporária redefinida e eventual bloqueio por tentativas removido. Entre e altere a senha. As sessões anteriores foram encerradas.');
 } catch (erro) {
     console.error(erro.code ? `Não foi possível recuperar o administrador. Confira as migrações e a conexão. Código: ${erro.code}` : erro.message);
     process.exitCode = 1;

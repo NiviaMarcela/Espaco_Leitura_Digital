@@ -7,21 +7,32 @@ export function registrar(app, ctx) {
     const { carregarSessao, exigirConta } = guardas;
 
     app.post('/api/auth/login', async (req, res) => {
-        const chave = req.ip;
+        const credenciais = validarCredenciais(req.body);
+        const chave = JSON.stringify([req.ip, credenciais.email]);
         const agora = Date.now();
         const tentativasLogin = limitadores.tentativasLogin;
+        // Proteção adicional para e-mails inexistentes. Contas reais têm limite persistente de 5.
+        for (const [key, valores] of tentativasLogin) {
+            if (!valores.some(t => agora - t < 15 * 60 * 1000)) tentativasLogin.delete(key);
+        }
         const recentes = (tentativasLogin.get(chave) || []).filter(t => agora - t < 15 * 60 * 1000);
-        if (recentes.length >= 10) return res.status(429).json({ erro: 'Muitas tentativas de login. Aguarde 15 minutos e tente novamente.' });
-        recentes.push(agora);
-        tentativasLogin.set(chave, recentes);
-        const credenciais = validarCredenciais(req.body);
+        if (recentes.length >= 10 || (!tentativasLogin.has(chave) && tentativasLogin.size >= 10000)) {
+            res.set('Retry-After', '900');
+            return res.status(429).json({ erro: 'Muitas tentativas de login. Aguarde 15 minutos e tente novamente.' });
+        }
         try {
             const sessao = await autenticacao.entrar(credenciais.email, credenciais.senha);
             tentativasLogin.delete(chave);
             res.set('Set-Cookie', cookieSessao(sessao.token));
             res.json(sessao.usuario);
         } catch (erro) {
-            if (erro.status === 401) return res.status(401).json({ erro: erro.message });
+            if (erro.status === 401) {
+                if (erro.contaInexistente) {
+                    const falhas = (tentativasLogin.get(chave) || []).filter(t => Date.now() - t < 15 * 60 * 1000);
+                    tentativasLogin.set(chave, [...falhas, Date.now()].slice(-10));
+                }
+                return res.status(401).json({ erro: erro.message });
+            }
             throw erro;
         }
     });
