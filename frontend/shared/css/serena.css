@@ -1,0 +1,155 @@
+/* Instituto Serena — aplicação da paleta nas páginas e componentes Bootstrap.
+   As cores de sucesso, alerta e erro continuam indicando situações do sistema. */
+:root {
+    --bs-body-color: var(--serena-grafite);
+    --bs-body-bg: var(--serena-papel);
+    --bs-primary: var(--serena-petroleo);
+    --bs-primary-rgb: 40, 115, 138;
+    --bs-link-color: var(--serena-petroleo-escuro);
+    --bs-link-color-rgb: 25, 70, 85;
+    --bs-link-hover-color: var(--serena-preto);
+    --bs-link-hover-color-rgb: 16, 16, 16;
+    --bs-border-color: var(--border);
+    --bs-secondary-color: var(--text-secondary);
+    --bs-secondary-bg: var(--serena-papel);
+}
+
+/* Identificação textual provisória; substituir pelo logo oficial quando fornecido. */
+.instituto-wordmark {
+    display: inline-flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    align-items: flex-start;
+    color: var(--serena-papel);
+    line-height: 1;
+}
+.instituto-wordmark > span {
+    margin: 0 0 5px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+}
+.instituto-wordmark > strong {
+    display: block;
+    color: inherit;
+    font-size: 32px;
+    font-weight: 750;
+    letter-spacing: -.04em;
+    line-height: 1.05;
+}
+.instituto-wordmark::after {
+    width: 28px;
+    height: 3px;
+    margin-top: 8px;
+    background: var(--serena-coral);
+    content: '';
+}
+.brand .instituto-wordmark { margin: 0 0 25px 5px; }
+.home-brand, .login-brand { gap: 20px; }
+.home-brand > span:not(.instituto-wordmark),
+.login-brand > span:not(.instituto-wordmark) {
+    padding-left: 18px;
+    border-left: 1px solid rgba(246, 244, 239, .25);
+}
+.sidebar, .sidebar-mobile, .home-header, .login-nav { background: var(--serena-grafite); }
+.menu-item.active, .menu-item.active:hover {
+    color: var(--serena-grafite);
+    background: var(--serena-coral);
+}
+.menu-badge { color: var(--serena-grafite); background: var(--serena-lima); }
+.menu .menu-subitem { border-left-color: rgba(246, 244, 239, .35); }
+
+.btn-primary {
+    --bs-btn-color: var(--serena-grafite);
+    --bs-btn-bg: var(--serena-coral);
+    --bs-btn-border-color: var(--serena-coral);
+    --bs-btn-hover-color: var(--serena-grafite);
+    --bs-btn-hover-bg: var(--serena-coral-hover);
+    --bs-btn-hover-border-color: var(--serena-coral-hover);
+    --bs-btn-active-color: var(--serena-grafite);
+    --bs-btn-active-bg: var(--serena-coral-hover);
+    --bs-btn-active-border-color: var(--serena-coral-hover);
+    --bs-btn-disabled-color: var(--serena-grafite);
+    --bs-btn-disabled-bg: var(--serena-coral);
+    --bs-btn-disabled-border-color: var(--serena-coral);
+    --bs-btn-focus-shadow-rgb: 40, 115, 138;
+}
+.btn-outline-primary {
+    --bs-btn-color: var(--serena-petroleo-escuro);
+    --bs-btn-border-color: var(--serena-petroleo);
+    --bs-btn-hover-color: var(--serena-papel);
+    --bs-btn-hover-bg: var(--serena-petroleo-escuro);
+    --bs-btn-hover-border-color: var(--serena-petroleo-escuro);
+    --bs-btn-active-color: var(--serena-papel);
+    --bs-btn-active-bg: var(--serena-petroleo-escuro);
+    --bs-btn-active-border-color: var(--serena-petroleo-escuro);
+    --bs-btn-disabled-color: var(--serena-petroleo);
+    --bs-btn-disabled-border-color: var(--serena-petroleo);
+    --bs-btn-focus-shadow-rgb: 40, 115, 138;
+}
+.btn-primary-custom, .home-register, .home-primary-action, .login-register-action {
+    border-color: var(--serena-coral);
+    background: var(--serena-coral);
+    color: var(--serena-grafite);
+    font-weight: 700;
+}
+.btn-primary-custom:hover, .btn-primary-custom:focus-visible, .btn-primary-custom:active,
+.home-register:hover, .home-register:focus-visible,
+.home-primary-action:hover, .home-primary-action:focus-visible,
+.login-register-action:hover, .login-register-action:focus-visible {
+    border-color: var(--serena-coral-hover);
+    background: var(--serena-coral-hover);
+    color: var(--serena-grafite);
+}
+.btn-secondary-custom { color: var(--serena-petroleo-escuro); }
+.form-control:focus, .form-select:focus {
+    border-color: var(--serena-petroleo);
+    box-shadow: 0 0 0 .2rem rgba(40, 115, 138, .18);
+}
+.form-check-input:checked { background-color: var(--serena-petroleo-escuro); border-color: var(--serena-petroleo-escuro); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--serena-petroleo); outline-offset: 3px; }
+.sidebar a:focus-visible, .sidebar-mobile a:focus-visible, .home-header a:focus-visible,
+.home-header button:focus-visible { outline-color: var(--serena-lima); }
+.page-eyebrow { color: var(--serena-petroleo-escuro); }
+
+.home-intro h1 span {
+    color: var(--serena-grafite);
+    text-decoration: underline;
+    text-decoration-color: var(--serena-coral);
+    text-decoration-thickness: .09em;
+    text-underline-offset: .12em;
+}
+.home-slide-stories, .home-slide-empty { background: var(--serena-grafite); }
+.home-slide-adventure { background: var(--serena-petroleo-escuro); }
+.home-slide-learning { background: var(--serena-petroleo-escuro); }
+.home-carousel { border-bottom: 5px solid var(--serena-coral); }
+.home-carousel .carousel-indicators .active { background-color: var(--serena-lima); }
+.category-green .home-category-icon { background: rgba(255, 82, 70, .14); color: var(--serena-coral-texto); }
+.category-yellow .home-category-icon { background: var(--serena-lima); color: var(--serena-grafite); }
+.home-invitation { background: var(--serena-grafite); color: var(--serena-papel); }
+.home-invitation h2, .home-invitation > a { color: var(--serena-papel); }
+.home-invitation > div > span { color: var(--serena-lima); }
+.auth-card { border-top: 4px solid var(--serena-coral); }
+
+/* Livro Vivo: identidade aplicada aos destaques de quantidade e destino. */
+.lv-total { background: var(--serena-papel); border-color: var(--border); }
+.lv-total-principal { background: var(--serena-petroleo-suave); border-color: var(--border); border-left-color: var(--serena-coral); }
+.lv-total strong, .lv-localidade { color: var(--serena-grafite); }
+.lv-total span, .lv-detalhe { color: var(--text-secondary); }
+.lv-quantidade { color: var(--serena-petroleo-escuro); border-color: var(--border); background: var(--serena-petroleo-suave); }
+#historicoLivroVivo td:first-child { border-left-color: var(--serena-coral); }
+
+@media (max-width: 575px) {
+    .home-brand > span:not(.instituto-wordmark) { display: none; }
+    .home-header { gap: 14px; }
+    .home-actions { gap: 8px; flex-wrap: wrap; }
+    .home-brand .instituto-wordmark > strong { font-size: 28px; }
+    .login-brand { gap: 14px; }
+    .login-brand > span:not(.instituto-wordmark) { padding-left: 12px; }
+}
+
+@media print {
+    .instituto-wordmark { color: #000; }
+    .home-intro h1 span { text-decoration: none; }
+}

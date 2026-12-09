@@ -29,7 +29,7 @@ test("login é público; Biblioteca e páginas de gestão exigem sessão", async
         const resposta = await get(pagina);
         assert.equal(resposta.status, 200);
         const html = await resposta.text();
-        assert.match(html, /Espaço de Leitura Digital \| Instituto Janela para o Mundo/);
+        assert.match(html, /Espaço de Leitura Digital \| Instituto Serena/);
         assert.match(html, /id="modalCadastroLeitor"/);
         assert.match(html, /pages\/index\/home\.js/);
     }

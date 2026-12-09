@@ -1,6 +1,6 @@
 # Espaço de Leitura Digital
 
-Sistema de biblioteca do Instituto Janela para o Mundo. Ele gerencia o acervo de obras físicas de três Centros de Educação (Maranhão, Piauí e Bahia): cadastro de livros e exemplares, reservas, empréstimos, devoluções, baixas, contas de acesso e doações pelo Livro Vivo.
+Sistema de biblioteca do Instituto Serena. Ele gerencia o acervo de obras físicas de três Centros de Educação (Maranhão, Piauí e Bahia): cadastro de livros e exemplares, reservas, empréstimos, devoluções, baixas, contas de acesso e doações pelo Livro Vivo.
 
 A interface usa HTML, CSS, JavaScript e Bootstrap no navegador e conversa com uma API em Node.js/Express que consulta um banco PostgreSQL. Tudo funciona em um único computador por padrão, na porta 3001.
 
@@ -8,6 +8,7 @@ A interface usa HTML, CSS, JavaScript e Bootstrap no navegador e conversa com um
 
 | Caminho | Conteúdo |
 | --- | --- |
+| [frontend/IDENTIDADE-INSTITUTO-SERENA.md](frontend/IDENTIDADE-INSTITUTO-SERENA.md) | Paleta, aplicação visual e identificação provisória enquanto o logo oficial não está disponível |
 | [backend/BLOQUEIO-LOGIN.md](backend/BLOQUEIO-LOGIN.md) | Bloqueio após cinco senhas incorretas, reativação por Centro e recuperação técnica de administrador |
 | [backend/CORRECOES-PRAZO-E-SENHAS.md](backend/CORRECOES-PRAZO-E-SENHAS.md) | Correções de 06/12/2026: 30 dias após a retirada e alterações de senha em transação |
 | [frontend/EDUCADOR-E-MENU-USUARIOS.md](frontend/EDUCADOR-E-MENU-USUARIOS.md) | Atualização de 06/12/2026: perfil Educador e acesso a Usuários pelos menus da Biblioteca |

@@ -1,46 +1,28 @@
 /* =========================================================
    ESPAÇO DE LEITURA DIGITAL
-   Instituto Janela para o Mundo
+   Instituto Serena
 ========================================================= */
 
 
 :root {
-
-    /* ===============================
-       CORES OFICIAIS DO INSTITUTO
-    =============================== */
-
-    --ijm-green: #00B398;
-
-    --ijm-blue: #1B365D;
-
-    --ijm-purple: #6860EC;
-
-    --ijm-pink: #EF4A81;
-
-    --ijm-yellow: #FFC900;
-
-    --ijm-pink-alt: #EC457D;
-
-    --ijm-purple-alt: #675BF0;
-
-
-    /* ===============================
-       CORES DO SISTEMA
-    =============================== */
-
-    --background: #F6F8FB;
-
+    /* Paleta fornecida pelo Instituto Serena. */
+    --serena-coral: #FF5246;
+    --serena-grafite: #181818;
+    --serena-papel: #F6F4EF;
+    --serena-petroleo: #28738A;
+    --serena-petroleo-escuro: #194655;
+    --serena-preto: #101010;
+    --serena-lima: #E8FA75;
+    /* Tons de apoio para contraste e estados de interação. */
+    --serena-coral-hover: #FF6B60;
+    --serena-coral-texto: #B8322A;
+    --serena-petroleo-suave: #E8F0F1;
+    --background: var(--serena-papel);
     --surface: #FFFFFF;
-
-    --text-primary: #1B365D;
-
-    --text-secondary: #6D7887;
-
-    --border: #E5E9EF;
-
+    --text-primary: var(--serena-grafite);
+    --text-secondary: #595954;
+    --border: #DEDCD5;
     --sidebar-width: 270px;
-
 }
 
 
@@ -89,7 +71,7 @@ body {
     overflow-y: auto;
 
     background-color:
-        var(--ijm-blue);
+        var(--serena-grafite);
 
     padding:
         28px 22px;
@@ -227,7 +209,7 @@ body {
     margin-left: auto;
     padding: 0 6px;
     border-radius: 999px;
-    background: var(--ijm-pink);
+    background: var(--serena-coral-texto);
     color: #fff;
     font-size: 12px;
     font-weight: 700;
@@ -309,7 +291,7 @@ body {
 .sidebar-mobile {
 
     background-color:
-        var(--ijm-blue);
+        var(--serena-grafite);
 
     color: white;
 
@@ -372,7 +354,7 @@ body {
     margin: 0;
 
     color:
-        var(--ijm-blue);
+        var(--serena-grafite);
 
     font-size: 19px;
 
@@ -399,7 +381,7 @@ body {
 .btn-menu-mobile {
 
     color:
-        var(--ijm-blue);
+        var(--serena-grafite);
 
     border:
         1px solid var(--border);
@@ -435,10 +417,10 @@ body {
     justify-content: center;
 
     background-color:
-        rgba(104, 96, 236, .12);
+        rgba(40, 115, 138, .12);
 
     color:
-        var(--ijm-purple);
+        var(--serena-petroleo);
 
     font-size: 13px;
 
@@ -503,7 +485,7 @@ body {
     margin-bottom: 5px;
 
     color:
-        var(--ijm-green);
+        var(--serena-petroleo);
 
     font-size: 12px;
 
@@ -522,7 +504,7 @@ body {
     margin: 0;
 
     color:
-        var(--ijm-blue);
+        var(--serena-grafite);
 
     font-size: 27px;
 
@@ -567,7 +549,7 @@ body {
     border-radius: 9px;
 
     background-color:
-        var(--ijm-blue);
+        var(--serena-grafite);
 
     color: white;
 
@@ -582,7 +564,7 @@ body {
 .btn-primary-custom:hover {
 
     background-color:
-        #132A49;
+        var(--serena-preto);
 
     color: white;
 
@@ -615,10 +597,10 @@ body {
 .icon-blue {
 
     color:
-        var(--ijm-blue);
+        var(--serena-grafite);
 
     background-color:
-        rgba(27, 54, 93, .09);
+        rgba(24, 24, 24, .09);
 
 }
 
@@ -627,10 +609,10 @@ body {
 .icon-green {
 
     color:
-        var(--ijm-green);
+        var(--serena-petroleo);
 
     background-color:
-        rgba(0, 179, 152, .11);
+        rgba(40, 115, 138, .11);
 
 }
 
@@ -639,10 +621,10 @@ body {
 .icon-purple {
 
     color:
-        var(--ijm-purple);
+        var(--serena-petroleo);
 
     background-color:
-        rgba(104, 96, 236, .11);
+        rgba(40, 115, 138, .11);
 
 }
 
@@ -651,7 +633,7 @@ body {
 .color-pink {
 
     color:
-        var(--ijm-pink);
+        var(--serena-coral-texto);
 
 }
 
@@ -701,7 +683,7 @@ body {
     margin: 0;
 
     color:
-        var(--ijm-blue);
+        var(--serena-grafite);
 
     font-size: 17px;
 
@@ -767,10 +749,10 @@ body {
         15px 8px;
 
     border-bottom:
-        1px solid #F0F2F5;
+        1px solid var(--border);
 
     color:
-        #45536A;
+        var(--text-secondary);
 
     font-size: 13px;
 
@@ -807,10 +789,10 @@ body {
     justify-content: center;
 
     background:
-        rgba(0, 179, 152, .10);
+        rgba(40, 115, 138, .10);
 
     color:
-        var(--ijm-green);
+        var(--serena-petroleo);
 
     font-size: 10px;
 
@@ -845,10 +827,10 @@ body {
 .badge-purple {
 
     color:
-        var(--ijm-purple);
+        var(--serena-petroleo);
 
     background:
-        rgba(104, 96, 236, .11);
+        rgba(40, 115, 138, .11);
 
 }
 
@@ -857,10 +839,10 @@ body {
 .badge-pink {
 
     color:
-        var(--ijm-pink);
+        var(--serena-coral-texto);
 
     background:
-        rgba(239, 74, 129, .11);
+        rgba(255, 82, 70, .11);
 
 }
 
@@ -869,10 +851,10 @@ body {
 .badge-green {
 
     color:
-        #007D6A;
+        var(--serena-petroleo-escuro);
 
     background:
-        rgba(0, 179, 152, .11);
+        rgba(40, 115, 138, .11);
 
 }
 
@@ -886,10 +868,10 @@ body {
 .exemplar-disponivel-codigo {
     display: inline-block;
     padding: 3px 7px;
-    border: 1px solid rgba(0, 125, 106, .20);
+    border: 1px solid rgba(25, 70, 85, .20);
     border-radius: 10px;
-    background: #eef8f6;
-    color: #007d6a;
+    background: var(--serena-petroleo-suave);
+    color: var(--serena-petroleo-escuro);
     font-size: 9px;
     line-height: 1.3;
     font-weight: 700;
@@ -1007,7 +989,7 @@ body {
         translateY(-50%);
 
     color:
-        #929BA8;
+        var(--text-secondary);
 
 }
 
@@ -1039,11 +1021,11 @@ body {
 .search-box input:focus {
 
     border-color:
-        var(--ijm-purple);
+        var(--serena-petroleo);
 
     box-shadow:
         0 0 0 3px
-        rgba(104, 96, 236, .08);
+        rgba(40, 115, 138, .08);
 
 }
 
@@ -1099,10 +1081,10 @@ body {
     border-radius: 6px;
 
     background:
-        rgba(104, 96, 236, .10);
+        rgba(40, 115, 138, .10);
 
     color:
-        var(--ijm-purple);
+        var(--serena-petroleo);
 
     font-size: 17px;
 
@@ -1158,7 +1140,7 @@ body {
     margin: 0;
     padding: 3px 7px;
     border-radius: 10px;
-    background: #eef1f5;
+    background: var(--serena-papel);
     color: var(--text-primary);
     font-size: 9px;
     line-height: 1.3;
@@ -1191,10 +1173,10 @@ body {
     border-radius: 6px;
 
     background:
-        #F2F4F7;
+        var(--serena-papel);
 
     color:
-        #596579;
+        var(--text-secondary);
 
     font-size: 10px;
 
@@ -1231,7 +1213,7 @@ body {
 .custom-modal .modal-title {
 
     color:
-        var(--ijm-blue);
+        var(--serena-grafite);
 
     font-size: 18px;
 
@@ -1298,11 +1280,11 @@ body {
 .form-select:focus {
 
     border-color:
-        var(--ijm-purple);
+        var(--serena-petroleo);
 
     box-shadow:
         0 0 0 3px
-        rgba(104, 96, 236, .09);
+        rgba(40, 115, 138, .09);
 
 }
 
@@ -1329,7 +1311,7 @@ body {
 .btn-secondary-custom:hover {
 
     background:
-        #F4F5F7;
+        var(--serena-papel);
 
 }
 
@@ -1394,7 +1376,7 @@ body {
 
     border-radius: 14px 14px 0 0;
 
-    background: var(--ijm-blue);
+    background: var(--serena-grafite);
 
 }
 
@@ -1436,9 +1418,9 @@ body {
 
 .login-register-action {
 
-    border: 1px solid #009b83;
+    border: 1px solid var(--serena-coral);
 
-    background-color: #009b83;
+    background-color: var(--serena-coral);
 
     color: white;
 
@@ -1451,9 +1433,9 @@ body {
 .login-register-action:hover,
 .login-register-action:focus-visible {
 
-    border-color: #008872;
+    border-color: var(--serena-coral-hover);
 
-    background-color: #008872;
+    background-color: var(--serena-coral-hover);
 
     color: white;
 
@@ -1461,9 +1443,9 @@ body {
 
 .login-home-action {
 
-    border: 1px solid var(--ijm-blue);
+    border: 1px solid var(--serena-grafite);
 
-    background-color: var(--ijm-blue);
+    background-color: var(--serena-grafite);
 
     color: white;
 
@@ -1476,9 +1458,9 @@ body {
 .login-home-action:hover,
 .login-home-action:focus-visible {
 
-    border-color: #132a49;
+    border-color: var(--serena-preto);
 
-    background-color: #132a49;
+    background-color: var(--serena-preto);
 
     color: white;
 
@@ -1535,4 +1517,4 @@ body[data-user-role="coordenador"] [data-leitor-only] {
 #tabelaReservas td { vertical-align: middle; }
 
 /* Submenu do Acervo, presente apenas em Acervo e Categorias. */
-.menu .menu-subitem { margin-left: 1.5rem; padding-left: 1rem; border-left: 2px solid #cbd5e1; font-size: .92rem; }
+.menu .menu-subitem { margin-left: 1.5rem; padding-left: 1rem; border-left: 2px solid var(--border); font-size: .92rem; }

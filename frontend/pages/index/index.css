@@ -6,7 +6,7 @@
     gap: 24px;
     padding: 14px max(5vw, 24px);
     border-bottom: 1px solid rgba(255, 255, 255, .12);
-    background: var(--ijm-blue);
+    background: var(--serena-grafite);
 }
 
 .home-brand {
@@ -45,7 +45,7 @@
     padding: 0 16px;
     border: 1px solid transparent;
     border-radius: 9px;
-    color: var(--ijm-blue);
+    color: var(--serena-grafite);
     font-size: 13px;
     font-weight: 700;
     text-decoration: none;
@@ -57,13 +57,13 @@
 }
 
 .home-register:hover {
-    border-color: #009b83;
-    background: #009b83;
+    border-color: var(--serena-coral);
+    background: var(--serena-coral);
     color: white;
 }
 
 .home-register {
-    background: #009b83;
+    background: var(--serena-coral);
     color: white;
 }
 
@@ -73,8 +73,8 @@
 
 .home-login:hover {
     border-color: white;
-    background: #edf2f7;
-    color: var(--ijm-blue);
+    background: var(--serena-papel);
+    color: var(--serena-grafite);
 }
 
 .home-registration-note {
@@ -84,25 +84,25 @@
     margin-bottom: 20px;
     padding: 12px 14px;
     border-radius: 9px;
-    background: #eaf5f3;
-    color: var(--ijm-blue);
+    background: var(--serena-petroleo-suave);
+    color: var(--serena-grafite);
     font-size: 12px;
     line-height: 1.55;
 }
 
 .home-registration-note i {
     margin-top: 1px;
-    color: #008f7a;
+    color: var(--serena-petroleo-escuro);
 }
 
 .home-registration-success {
     padding: 28px 8px;
-    color: var(--ijm-blue);
+    color: var(--serena-grafite);
     text-align: center;
 }
 
 .home-registration-success > i {
-    color: #008f7a;
+    color: var(--serena-petroleo-escuro);
     font-size: 42px;
 }
 
@@ -146,7 +146,7 @@
     align-items: center;
     gap: 8px;
     margin-bottom: 19px;
-    color: #008f7a;
+    color: var(--serena-petroleo-escuro);
     font-size: 12px;
     font-weight: 700;
     letter-spacing: .5px;
@@ -156,7 +156,7 @@
 .home-intro h1 {
     max-width: 540px;
     margin: 0;
-    color: var(--ijm-blue);
+    color: var(--serena-grafite);
     font-size: clamp(38px, 4.7vw, 58px);
     font-weight: 750;
     letter-spacing: -2px;
@@ -164,7 +164,7 @@
 }
 
 .home-intro h1 span {
-    color: var(--ijm-green);
+    color: var(--serena-petroleo);
 }
 
 .home-intro > p {
@@ -182,7 +182,7 @@
     gap: 12px;
     padding: 0 20px;
     border-radius: 9px;
-    background: var(--ijm-blue);
+    background: var(--serena-grafite);
     color: white;
     font-size: 14px;
     font-weight: 700;
@@ -192,7 +192,7 @@
 
 .home-primary-action:hover {
     transform: translateY(-2px);
-    background: #132a49;
+    background: var(--serena-preto);
     color: white;
 }
 
@@ -206,13 +206,13 @@
 }
 
 .home-note i {
-    color: var(--ijm-purple);
+    color: var(--serena-petroleo);
 }
 
 .home-carousel {
     min-width: 0;
     border-radius: 22px;
-    box-shadow: 0 22px 60px rgba(27, 54, 93, .12);
+    box-shadow: 0 22px 60px rgba(24, 24, 24, .12);
 }
 
 .home-carousel .carousel-inner,
@@ -243,15 +243,15 @@
 }
 
 .home-slide-stories {
-    background: linear-gradient(125deg, #1b365d 0%, #315c75 100%);
+    background: linear-gradient(125deg, var(--serena-grafite) 0%, var(--serena-petroleo-escuro) 100%);
 }
 
 .home-slide-adventure {
-    background: linear-gradient(125deg, #5149a6 0%, #857de9 100%);
+    background: linear-gradient(125deg, var(--serena-petroleo-escuro) 0%, var(--serena-petroleo) 100%);
 }
 
 .home-slide-learning {
-    background: linear-gradient(125deg, #087d73 0%, #00b398 100%);
+    background: linear-gradient(125deg, var(--serena-grafite) 0%, var(--serena-petroleo-escuro) 100%);
 }
 
 .home-slide-empty {
@@ -259,7 +259,7 @@
     flex-direction: column;
     justify-content: center;
     gap: 16px;
-    background: linear-gradient(125deg, #1b365d 0%, #315c75 100%);
+    background: linear-gradient(125deg, var(--serena-grafite) 0%, var(--serena-petroleo-escuro) 100%);
     color: white;
     text-align: center;
 }
@@ -374,7 +374,7 @@
 .home-featured-book-trigger:focus-visible,
 .home-category-book-trigger:focus-visible,
 .home-category-book-title:focus-visible {
-    outline: 3px solid #ffc900;
+    outline: 3px solid var(--serena-lima);
     outline-offset: 4px;
 }
 
@@ -386,7 +386,7 @@
     height: 220px;
     border: 1px solid rgba(255, 255, 255, .5);
     border-radius: 5px 13px 13px 5px;
-    box-shadow: 0 18px 30px rgba(11, 24, 43, .3);
+    box-shadow: 0 18px 30px rgba(16, 16, 16, .3);
     object-fit: cover;
 }
 
@@ -397,7 +397,7 @@
     justify-content: center;
     border: 1px solid rgba(255, 255, 255, .45);
     border-radius: 5px 13px 13px 5px;
-    box-shadow: 0 18px 30px rgba(11, 24, 43, .23);
+    box-shadow: 0 18px 30px rgba(16, 16, 16, .23);
     color: white;
 }
 
@@ -532,7 +532,7 @@
 
 .home-section-heading h2 {
     margin: 0;
-    color: var(--ijm-blue);
+    color: var(--serena-grafite);
     font-size: clamp(23px, 2.8vw, 31px);
     font-weight: 700;
 }
@@ -561,7 +561,7 @@
     border: 1px solid var(--border);
     border-radius: 14px;
     background: white;
-    color: var(--ijm-blue);
+    color: var(--serena-grafite);
     font: inherit;
     text-align: left;
     text-decoration: none;
@@ -570,13 +570,13 @@
 
 .home-category-card:hover {
     transform: translateY(-3px);
-    border-color: rgba(27, 54, 93, .18);
-    box-shadow: 0 12px 28px rgba(27, 54, 93, .08);
-    color: var(--ijm-blue);
+    border-color: rgba(24, 24, 24, .18);
+    box-shadow: 0 12px 28px rgba(24, 24, 24, .08);
+    color: var(--serena-grafite);
 }
 
 .home-category-card:focus-visible {
-    outline: 3px solid var(--ijm-green);
+    outline: 3px solid var(--serena-petroleo);
     outline-offset: 3px;
 }
 
@@ -591,18 +591,18 @@
 }
 
 .category-green .home-category-icon {
-    background: rgba(0, 179, 152, .12);
-    color: #008f7a;
+    background: rgba(40, 115, 138, .12);
+    color: var(--serena-petroleo-escuro);
 }
 
 .category-purple .home-category-icon {
-    background: rgba(104, 96, 236, .12);
-    color: var(--ijm-purple);
+    background: rgba(40, 115, 138, .12);
+    color: var(--serena-petroleo);
 }
 
 .category-yellow .home-category-icon {
-    background: rgba(255, 201, 0, .18);
-    color: #997900;
+    background: rgba(232, 250, 117, .18);
+    color: var(--serena-petroleo-escuro);
 }
 
 .home-category-card > span:nth-child(2) {
@@ -624,7 +624,7 @@
 .home-book-category {
     display: block;
     margin-bottom: 5px;
-    color: #008f7a;
+    color: var(--serena-petroleo-escuro);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: .5px;
@@ -647,7 +647,7 @@
     gap: 12px;
     overflow: hidden;
     border-radius: 9px;
-    background: linear-gradient(140deg, #1b365d, #315c75);
+    background: linear-gradient(140deg, var(--serena-grafite), var(--serena-petroleo-escuro));
     color: white;
     text-align: center;
 }
@@ -689,7 +689,7 @@
 
 .home-book-metadata dd {
     margin: 0;
-    color: var(--ijm-blue);
+    color: var(--serena-grafite);
     font-size: 13px;
     overflow-wrap: anywhere;
 }
@@ -737,7 +737,7 @@
     justify-content: center;
     overflow: hidden;
     border-radius: 5px 9px 9px 5px;
-    background: linear-gradient(140deg, #1b365d, #315c75);
+    background: linear-gradient(140deg, var(--serena-grafite), var(--serena-petroleo-escuro));
     color: white;
 }
 
@@ -760,7 +760,7 @@
     padding: 0;
     border: 0;
     background: transparent;
-    color: var(--ijm-blue);
+    color: var(--serena-grafite);
     font-size: 16px;
     font-weight: 700;
     text-align: left;
@@ -780,7 +780,7 @@
 
 .home-category-arrow {
     margin-left: auto;
-    color: #a4acb8;
+    color: var(--text-secondary);
 }
 
 .home-invitation {
@@ -791,11 +791,11 @@
     margin-bottom: 42px;
     padding: 27px 32px;
     border-radius: 16px;
-    background: #eaf5f3;
+    background: var(--serena-petroleo-suave);
 }
 
 .home-invitation > div > span {
-    color: #008f7a;
+    color: var(--serena-petroleo-escuro);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: .6px;
@@ -804,7 +804,7 @@
 
 .home-invitation h2 {
     margin: 6px 0 0;
-    color: var(--ijm-blue);
+    color: var(--serena-grafite);
     font-size: 20px;
     font-weight: 700;
 }
@@ -814,7 +814,7 @@
     align-items: center;
     gap: 10px;
     flex-shrink: 0;
-    color: var(--ijm-blue);
+    color: var(--serena-grafite);
     font-size: 13px;
     font-weight: 700;
     text-decoration: none;

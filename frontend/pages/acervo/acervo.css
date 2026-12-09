@@ -65,7 +65,7 @@
     margin-top: 2px;
 
     color:
-        var(--ijm-blue);
+        var(--serena-grafite);
 
     font-size: 23px;
 
@@ -88,8 +88,8 @@
     justify-content: center;
     gap: 12px;
     border-radius: 10px;
-    background: rgba(104, 96, 236, .10);
-    color: var(--ijm-purple);
+    background: rgba(40, 115, 138, .10);
+    color: var(--serena-petroleo);
     text-align: center;
     font-size: 12px;
 }
@@ -116,14 +116,14 @@
 .color-green {
 
     color:
-        var(--ijm-green);
+        var(--serena-petroleo);
 
 }
 
 .color-purple {
 
     color:
-        var(--ijm-purple);
+        var(--serena-petroleo);
 
 }
 
@@ -164,9 +164,9 @@
 .table-action:hover {
 
     border-color:
-        var(--ijm-purple);
+        var(--serena-petroleo);
 
     color:
-        var(--ijm-purple);
+        var(--serena-petroleo);
 
 }
