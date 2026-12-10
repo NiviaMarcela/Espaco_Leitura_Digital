@@ -34,6 +34,24 @@ function criarNo(tag, texto, classe) {
     return no;
 }
 
+function removerLivrosRepetidos(livros) {
+    const vistos = new Set();
+    const normalizar = valor => String(valor || '').normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '').trim().replace(/\s+/g, ' ').toLowerCase();
+    return livros.filter(livro => {
+        const isbn = String(livro.isbn || '').replace(/[^a-z0-9]/gi, '').toLowerCase();
+        const titulo = normalizar(livro.titulo);
+        const chave = isbn
+            ? `isbn:${isbn}`
+            : titulo
+                ? `obra:${titulo}|${normalizar(livro.autor)}`
+                : `id:${livro.id}`;
+        if (vistos.has(chave)) return false;
+        vistos.add(chave);
+        return true;
+    });
+}
+
 function mostrarEstadoDestaques(mensagem, falha = false) {
     const conteudo = criarNo('div', undefined, 'home-slide home-slide-empty');
     const mensagemElemento = criarNo('p', mensagem);
@@ -235,7 +253,7 @@ async function carregarCatalogoPublico() {
             return;
         }
 
-        const destaquesRecentes = livros.slice(0, 12);
+        const destaquesRecentes = removerLivrosRepetidos(livros).slice(0, 12);
         const categorias = new Map();
         destaquesRecentes.forEach(livro => {
             const categoria = livro.categoria || 'Outras leituras';
