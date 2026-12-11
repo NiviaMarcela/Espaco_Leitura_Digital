@@ -805,14 +805,28 @@ function prepararFormularioLivro(livro = null) {
         ? "Atualize os dados da obra. Para incluir cópias, use Adicionar exemplares nos detalhes."
         : "Insira as principais informações da obra.";
 
-    // Centro e localização pertencem às cópias físicas, não aos dados da obra.
-    ["quantidadeLivro", "centroLivro", "localizacaoLivro"].forEach(idCampo => {
+    // A edição mantém o vínculo da obra com seu Centro e suas categorias.
+    const centroLivro = document.getElementById("centroLivro");
+    const centrosDisponiveis = [...centroLivro.options].filter(opcao => opcao.value);
+    centroLivro.parentElement.hidden = false;
+    centroLivro.disabled = editando;
+    centroLivro.value = editando
+        ? String(livro.centroId ?? "")
+        : centrosDisponiveis.length === 1 ? centrosDisponiveis[0].value : "";
+    atualizarCategoriasLivro();
+
+    // Quantidade e localização são alteradas pela gestão dos exemplares.
+    ["quantidadeLivro", "localizacaoLivro"].forEach(idCampo => {
         const campo = document.getElementById(idCampo);
         campo.disabled = editando;
         campo.parentElement.hidden = editando;
     });
 
     if (editando) {
+        if (!livro.centroId) {
+            document.getElementById("erroFormularioLivro").textContent =
+                "Este livro ainda não possui Centro. Adicione exemplares nos detalhes antes de editar.";
+        }
         Object.entries(camposObra).forEach(([propriedade, idCampo]) => {
             document.getElementById(idCampo).value = livro[propriedade] ?? "";
         });
@@ -1109,11 +1123,17 @@ carregarAcervo();
 
 // Categorias persistidas e isoladas por Centro.
 
-function centroAtualCategoria(){return idLivroEmEdicao?livros.find(l=>l.id===idLivroEmEdicao)?.centroId:Number(document.getElementById('centroLivro').value);}
-function atualizarCategoriasLivro(){
-    const anterior=categoriaLivro.value,centro=centroAtualCategoria();
-    categoriaLivro.replaceChildren(new Option(centro?'Selecione a categoria':'Selecione primeiro o Centro',''));
-    categoriasCadastradas.filter(c=>c.centroId===centro).forEach(c=>categoriaLivro.add(new Option(c.nome,c.nome)));
-    if([...categoriaLivro.options].some(o=>o.value===anterior))categoriaLivro.value=anterior;
+function centroAtualCategoria() {
+    return Number(document.getElementById("centroLivro").value);
 }
-document.getElementById('centroLivro').addEventListener('change',atualizarCategoriasLivro);
+function atualizarCategoriasLivro() {
+    const anterior = categoriaLivro.value;
+    const centro = centroAtualCategoria();
+    const orientacao = centro ? "Selecione a categoria"
+        : idLivroEmEdicao !== null ? "Livro sem Centro: adicione exemplares" : "Selecione primeiro o Centro";
+    categoriaLivro.replaceChildren(new Option(orientacao, ""));
+    categoriasCadastradas.filter(categoria => Number(categoria.centroId) === centro)
+        .forEach(categoria => categoriaLivro.add(new Option(categoria.nome, categoria.nome)));
+    if ([...categoriaLivro.options].some(opcao => opcao.value === anterior)) categoriaLivro.value = anterior;
+}
+document.getElementById("centroLivro").addEventListener("change", atualizarCategoriasLivro);

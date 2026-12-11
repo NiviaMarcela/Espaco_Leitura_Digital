@@ -10,6 +10,14 @@ Administrador gerencia todos os Centros. Coordenador, Professor e Outro gerencia
 
 O formulário do livro lista as categorias do Centro escolhido. O gerenciamento fica na página Categorias; o formulário do livro mantém apenas a seleção das categorias cadastradas. No modo de edição, o Centro do livro é preservado. O Centro de uma categoria não pode ser alterado.
 
+### Correção da edição de livros — 10/12/2026
+
+Ao abrir **Editar livro**, o Centro agora aparece preenchido com o vínculo da obra e fica bloqueado para alteração. As categorias desse Centro são carregadas antes de preencher a categoria atual. Isso corrige o formulário que escondia o Centro e mantinha a mensagem “Selecione primeiro o Centro”, impedindo a edição inclusive pelo administrador.
+
+A correção vale para administrador, coordenador, Educador e Outro, respeitando os Centros retornados pela API. No cadastro de uma nova obra, quando a conta tem apenas um Centro disponível, ele já vem selecionado; com vários Centros, o usuário escolhe. Ao alternar entre livros ou voltar para um novo cadastro, a lista de categorias é recalculada.
+
+Livros antigos sem vínculo de Centro exibem a orientação para adicionar exemplares pelos detalhes antes da edição. A API continua preservando o Centro salvo no banco; esta correção não muda permissões, rotas nem exige migração. Os testes automatizados do formulário estão em `backend/test/acervo-edicao-ui.test.js`.
+
 ## Banco e compatibilidade
 
 A migração 015 cria categorias com ID, nome e Centro. A associação dos livros usa uma chave estrangeira composta por Centro e nome, com atualização em cascata e exclusão restrita: o texto categoria no livro deixa de ser uma informação sem vínculo. Não é necessário um campo categoria_id adicional porque a chave composta já garante o relacionamento no PostgreSQL.
