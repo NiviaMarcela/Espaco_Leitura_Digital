@@ -20,7 +20,8 @@ const listaLivrosCategoria = elemento('listaLivrosCategoria');
 const gruposCategoria = {
     stories: { titulo: 'Contos e imaginação', categorias: ['Literatura', 'Infantojuvenil'] },
     adventure: { titulo: 'Aventura e fantasia', categorias: ['Aventura', 'Fantasia'] },
-    knowledge: { titulo: 'Conhecimento e descobertas', categorias: ['Conhecimento e descobertas'] }
+    knowledge: { titulo: 'Conhecimento e descobertas', categorias: ['Conhecimento e descobertas'] },
+    romance: { titulo: 'Romance', categorias: ['Romance'] }
 };
 let livrosPublicos = [];
 let catalogoCarregado = false;
